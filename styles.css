@@ -369,8 +369,9 @@ a[href], button { cursor: pointer; }
   .tab-list {
     display: block;
     width: 100%;
+    overflow: clip;
     background:
-      url("assets/folder-backdrop.png") center top var(--folder-top) /
+      url("assets/folder-backdrop.svg") center top var(--folder-top) /
         var(--folder-frame-width) var(--folder-band) no-repeat,
       url("assets/folder-stack.svg") center top var(--folder-top) /
         calc(429 * var(--folder-unit)) var(--folder-band) repeat-x;
@@ -382,7 +383,8 @@ a[href], button { cursor: pointer; }
     --reveal: calc(var(--panel-slide) * var(--open));
     position: absolute;
     top: var(--folder-top);
-    left: calc((100% - var(--folder-frame-width)) / 2 + var(--x) * var(--folder-unit));
+    left: calc((100% - var(--folder-frame-width)) / 2 +
+      (var(--x) - var(--open-shift, 0) * var(--open)) * var(--folder-unit));
     width: var(--panel-width);
     height: var(--folder-band);
     overflow: visible;
@@ -390,21 +392,22 @@ a[href], button { cursor: pointer; }
   }
 
   .tab-time {
-    --x: 35;
-    --asset-width: 429;
+    --x: 123;
+    --asset-width: 431;
     --slide: 297;
     --folder-image: url("assets/folder-time.svg");
   }
 
   .tab-match {
-    --x: 494;
+    --x: 584;
     --asset-width: 429;
     --slide: 277;
     --folder-image: url("assets/folder-match.svg");
   }
 
   .tab-opportunities {
-    --x: 960;
+    --x: 1050;
+    --open-shift: 35;
     --asset-width: 423;
     --slide: 293;
     --folder-image: url("assets/folder-opportunities.svg");
@@ -415,11 +418,11 @@ a[href], button { cursor: pointer; }
     inset: 0;
     width: var(--panel-width);
     height: 100%;
-    opacity: clamp(0, calc(25 * var(--open)), 1);
   }
 
   .tab-folder {
     clip-path: inset(0 calc(100% - var(--reveal) - .5px) 0 0);
+    opacity: clamp(0, calc(25 * var(--open)), 1);
   }
 
   .tab::after {
