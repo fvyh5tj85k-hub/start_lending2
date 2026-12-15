@@ -39,6 +39,7 @@
   left: 50%;
   width: var(--portrait-width);
   max-width: none;
+  mask-image: linear-gradient(to bottom, #000 74%, rgb(0 0 0 / .7) 88%, transparent 100%);
   transform: translateX(-50%) translateZ(0);
 }
 
