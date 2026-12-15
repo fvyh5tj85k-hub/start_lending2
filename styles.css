@@ -806,6 +806,7 @@ a[href], button { cursor: pointer; }
   --card-half-depth: calc(var(--card-depth) / 2);
   --card-angle: calc(180deg * var(--open, 0));
   --card-tilt: sin(var(--card-angle));
+  --edge-glint: rgb(180 153 89 / calc(.36 * var(--card-tilt)));
   position: absolute;
   top: calc(var(--top) * var(--u));
   left: calc(var(--frame-inset) + var(--left) * var(--u));
@@ -826,11 +827,11 @@ a[href], button { cursor: pointer; }
 .promise-question, .promise-answer {
   border: calc(3 * var(--u)) solid var(--yellow);
   border-radius: var(--card-radius);
-  background:
-    linear-gradient(125deg, transparent 26%, rgb(255 246 189 / .07) 47%,
-      rgb(255 246 189 / .13) 51%, transparent 64%) calc(12% + 76% * var(--open, 0)) 0 / 220% 100%,
-    linear-gradient(155deg, #24231b, #121211 46%, #060606 80%);
-  box-shadow: inset 0 1px 2px rgb(255 247 186 / .28), inset 0 -7px 15px rgb(0 0 0 / .55);
+  background-color: var(--black);
+  background-image: linear-gradient(125deg, transparent 40%,
+    rgb(255 246 189 / calc(.052 * var(--card-tilt))) 54%, transparent 67%);
+  background-position: calc(12% + 76% * var(--open, 0)) 0;
+  background-size: 220% 100%;
 }
 
 .promise-question {
@@ -861,9 +862,9 @@ a[href], button { cursor: pointer; }
   height: 46px;
   background:
     radial-gradient(ellipse at 50% 35%, rgb(0 0 0 / .95), transparent 51%),
-    radial-gradient(ellipse at 50% 46%, rgb(238 202 31 / .27), transparent 69%);
+    radial-gradient(ellipse at 50% 46%, rgb(238 202 31 / .16), transparent 69%);
   transform: scaleX(calc(1 - .46 * var(--card-tilt)));
-  opacity: calc(.85 - .32 * var(--card-tilt));
+  opacity: calc(.38 * var(--card-tilt));
   pointer-events: none;
 }
 
@@ -877,7 +878,8 @@ a[href], button { cursor: pointer; }
   content: "";
   position: absolute;
   border-radius: 3px;
-  background: linear-gradient(90deg, #292719, #a48436 25%, #f6db72 40%, #61502a 66%, #211e14);
+  background-color: #181712;
+  background-image: linear-gradient(90deg, transparent, var(--edge-glint) 42%, transparent 80%);
   box-shadow: inset 0 0 10px 1px rgb(0 0 0 / .52);
   pointer-events: none;
 }
@@ -898,7 +900,7 @@ a[href], button { cursor: pointer; }
   top: 0;
   height: var(--card-depth);
   transform: translateY(-50%) rotateX(90deg);
-  background: linear-gradient(180deg, #242117, #ddbc5a 34%, #534225 67%, #211e14);
+  background-image: linear-gradient(180deg, transparent, var(--edge-glint) 38%, transparent 80%);
 }
 
 .has-scroll-cards .promise-caps::after { top: 100%; }
