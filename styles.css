@@ -802,11 +802,10 @@ a[href], button { cursor: pointer; }
 
 .promise {
   --card-radius: calc(25 * var(--u));
-  --card-depth: calc(18 * var(--u));
+  --card-depth: calc(3 * var(--u));
   --card-half-depth: calc(var(--card-depth) / 2);
   --card-angle: calc(180deg * var(--open, 0));
   --card-tilt: sin(var(--card-angle));
-  --edge-glint: rgb(180 153 89 / calc(.36 * var(--card-tilt)));
   position: absolute;
   top: calc(var(--top) * var(--u));
   left: calc(var(--frame-inset) + var(--left) * var(--u));
@@ -828,10 +827,6 @@ a[href], button { cursor: pointer; }
   border: calc(3 * var(--u)) solid var(--yellow);
   border-radius: var(--card-radius);
   background-color: var(--black);
-  background-image: linear-gradient(125deg, transparent 40%,
-    rgb(255 246 189 / calc(.052 * var(--card-tilt))) 54%, transparent 67%);
-  background-position: calc(12% + 76% * var(--open, 0)) 0;
-  background-size: 220% 100%;
 }
 
 .promise-question {
@@ -839,6 +834,10 @@ a[href], button { cursor: pointer; }
   flex-direction: column;
   align-items: center;
   text-align: center;
+  background-image: linear-gradient(125deg, transparent 44%,
+    rgb(255 250 220 / calc(.05 * var(--card-tilt))) 53%, transparent 63%);
+  background-position: calc(12% + 76% * var(--open, 0)) 0;
+  background-size: 220% 100%;
 }
 
 .promise-answer {
@@ -852,20 +851,7 @@ a[href], button { cursor: pointer; }
 }
 
 .has-scroll-cards .promise-card {
-  transform: rotateX(calc(9deg * var(--card-tilt))) rotateY(var(--card-angle));
-}
-
-.promise::before {
-  content: "";
-  position: absolute;
-  inset: auto -12px -16px;
-  height: 46px;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgb(0 0 0 / .95), transparent 51%),
-    radial-gradient(ellipse at 50% 46%, rgb(238 202 31 / .16), transparent 69%);
-  transform: scaleX(calc(1 - .46 * var(--card-tilt)));
-  opacity: calc(.38 * var(--card-tilt));
-  pointer-events: none;
+  transform: rotateX(calc(4deg * var(--card-tilt))) rotateY(var(--card-angle));
 }
 
 .promise-caps { display: none; }
@@ -877,10 +863,7 @@ a[href], button { cursor: pointer; }
 .has-scroll-cards .promise-caps::after {
   content: "";
   position: absolute;
-  border-radius: 3px;
-  background-color: #181712;
-  background-image: linear-gradient(90deg, transparent, var(--edge-glint) 42%, transparent 80%);
-  box-shadow: inset 0 0 10px 1px rgb(0 0 0 / .52);
+  background-color: #252525;
   pointer-events: none;
 }
 
@@ -900,7 +883,6 @@ a[href], button { cursor: pointer; }
   top: 0;
   height: var(--card-depth);
   transform: translateY(-50%) rotateX(90deg);
-  background-image: linear-gradient(180deg, transparent, var(--edge-glint) 38%, transparent 80%);
 }
 
 .has-scroll-cards .promise-caps::after { top: 100%; }
@@ -1300,7 +1282,7 @@ a[href], button { cursor: pointer; }
 
   .promise {
     --card-radius: 16px;
-    --card-depth: 15px;
+    --card-depth: 3px;
     position: static;
     width: 100%;
     height: auto;
