@@ -714,7 +714,7 @@ a[href], button { cursor: pointer; }
   background-color: var(--yellow);
   color: var(--black);
   caret-color: var(--black);
-  font-size: calc(40 * var(--u));
+  font-size: 30px;
   font-weight: 700;
 }
 
@@ -729,18 +729,25 @@ a[href], button { cursor: pointer; }
   display: grid;
   place-items: center;
   margin-top: calc(41 * var(--u));
-  width: calc(397 * var(--u));
-  height: calc(59 * var(--u));
+  width: min(100%, max(292px, calc(397 * var(--u))));
+  min-height: calc(59 * var(--u));
   border: 0;
   border-radius: calc(21 * var(--u));
   background: var(--black);
   color: var(--yellow);
   padding: calc(5 * var(--u)) calc(15 * var(--u)) 0 0;
-  font-size: calc(30 * var(--u));
+  font-size: 30px;
+  line-height: 1.15;
 }
 
 .join-submit:hover { background: #282407; }
 .join-submit:focus-visible { outline-color: var(--black); }
+
+.join-note {
+  margin-top: clamp(16px, calc(30 * var(--u)), 30px);
+  font-size: 16px;
+  line-height: 1.25;
+}
 
 .join-consent {
   display: flex;
@@ -1106,7 +1113,6 @@ a[href], button { cursor: pointer; }
     padding: 0 16px 0 34px;
     border-width: 3px;
     border-radius: 13px;
-    font-size: 22px;
   }
 
   .join-field:has(input:placeholder-shown)::before {
@@ -1115,12 +1121,11 @@ a[href], button { cursor: pointer; }
   }
 
   .join-submit {
-    width: min(100%, 265px);
-    height: 49px;
+    width: min(100%, 290px);
+    min-height: 49px;
     margin-top: 22px;
     border-radius: 13px;
-    padding: 0;
-    font-size: 20px;
+    padding: 6px 8px;
   }
 
 
