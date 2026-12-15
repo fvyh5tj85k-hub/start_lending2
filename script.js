@@ -1,10 +1,8 @@
 const form = document.querySelector('.join-form');
 const submit = form.querySelector('button[type="submit"]');
-const status = form.querySelector('.form-status');
 const nameInput = form.elements.namedItem('name');
 const emailInput = form.elements.namedItem('email');
 const submitLabel = submit.textContent;
-const errorMessage = 'Не удалось отправить заявку. Попробуйте ещё раз';
 let labelTimer;
 
 form.addEventListener('submit', async event => {
@@ -23,7 +21,6 @@ form.addEventListener('submit', async event => {
   clearTimeout(labelTimer);
   submit.textContent = submitLabel;
   submit.disabled = true;
-  status.textContent = '';
   const controller = new AbortController();
   const requestTimer = setTimeout(() => controller.abort(), 20000);
 
@@ -35,19 +32,17 @@ form.addEventListener('submit', async event => {
       redirect: 'error',
       signal: controller.signal,
     });
+    if (!response.ok) return;
     const result = await response.json();
     // Formspree's AJAX API signals acceptance with a next URL. Keep the user here.
     const accepted = result?.ok === true || (typeof result?.next === 'string' && result.next.length > 0);
-    if (!response.ok || !accepted || result.ok === false || result.error || result.errors?.length) {
-      status.textContent = errorMessage;
-      return;
-    }
+    if (!accepted || result.ok === false || result.error || result.errors?.length) return;
 
     if (nameInput.value.trim() === name && emailInput.value.trim() === email) form.reset();
-    submit.textContent = 'Заявка отправлена!';
+    submit.textContent = 'Заявка отправлена';
     labelTimer = setTimeout(() => { submit.textContent = submitLabel; }, 3000);
   } catch {
-    status.textContent = errorMessage;
+    // Keep the entered values so the user can retry.
   } finally {
     clearTimeout(requestTimer);
     submit.disabled = false;
@@ -56,5 +51,4 @@ form.addEventListener('submit', async event => {
 
 form.addEventListener('input', () => {
   nameInput.setCustomValidity('');
-  if (!submit.disabled) status.textContent = '';
 });

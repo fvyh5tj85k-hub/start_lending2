@@ -707,15 +707,6 @@ a[href], button { cursor: pointer; }
 .join-submit:hover { background: #282407; }
 .join-submit:focus-visible { outline-color: var(--black); }
 
-.join-form p {
-  margin-top: calc(31 * var(--u));
-  font-size: calc(20 * var(--u));
-  line-height: 1.25;
-}
-
-.join-form .form-status { margin-top: calc(9 * var(--u)); }
-.form-status:empty { display: none; }
-
 .join-consent {
   display: flex;
   align-items: flex-start;
@@ -1100,8 +1091,6 @@ a[href], button { cursor: pointer; }
     font-size: 20px;
   }
 
-  .join-form p { margin-top: 16px; font-size: 15px; }
-  .join-form .form-status { margin-top: 8px; }
 
   .pixels { --square: clamp(13px, 4vw, 22px); z-index: -1; }
   .pixels-left { display: none; }
