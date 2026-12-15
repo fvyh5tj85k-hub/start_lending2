@@ -4,7 +4,7 @@
   const canvas = phone.querySelector('canvas');
   const screenImage = phone.querySelector('.phone-poster img');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const screen = { width: .989, height: 1.979, radius: .137, z: .036 };
+  const screen = { width: .958, height: 1.948, radius: .137, z: .043 };
   const radians = Math.PI / 180;
   const restRoll = -14.5 * radians;
   const maxPitch = 30 * radians;
@@ -44,47 +44,103 @@
     const top = rim(upper);
     const depth = upper.z - lower.z;
     const inset = (lower.width - upper.width) / 2;
-    const vertex = ({ position, normal: [nx, ny] }) =>
-      [...position, nx * depth, ny * depth, inset];
+    const vertex = ({ position, normal: [nx, ny] }, profile) => {
+      if (profile.slope === undefined) return [...position, nx * depth, ny * depth, inset];
+      return [...position, nx * Math.cos(profile.slope), ny * Math.cos(profile.slope), Math.sin(profile.slope)];
+    };
 
     return bottom.flatMap((point, index) => {
       const next = (index + 1) % bottom.length;
       return [
-        ...vertex(point), ...vertex(bottom[next]), ...vertex(top[index]),
-        ...vertex(top[index]), ...vertex(bottom[next]), ...vertex(top[next]),
+        ...vertex(point, lower), ...vertex(bottom[next], lower), ...vertex(top[index], upper),
+        ...vertex(top[index], upper), ...vertex(bottom[next], lower), ...vertex(top[next], upper),
       ];
     });
   }
 
   function chassis() {
-    // Successive cross-sections form the back bevel, side wall and front bevel.
-    const back = { width: 1.012, height: 2.002, radius: .142, z: -.036 };
-    const backEdge = { width: 1.04, height: 2.03, radius: .156, z: -.023 };
-    const frontEdge = { ...backEdge, z: .021 };
-    const front = { ...back, z: .034 };
+    // Each profile supplies the surface normal's bevel angle for reflections.
+    const rimProfiles = [
+      [.990, -.045, -90],
+      [1.015, -.042, -60],
+      [1.037, -.033, -26],
+      [1.043, -.022, 0],
+      [1.043, .020, 0],
+      [1.037, .031, 26],
+      [1.016, .040, 60],
+      [.994, .043, 88],
+    ].map(([width, z, degrees]) => ({
+      width, height: width + .990, radius: .155 - (1.043 - width) / 2,
+      z, slope: degrees * radians,
+    }));
+    const back = rimProfiles[0];
+    const glass = rimProfiles.at(-1);
+    const rail = rimProfiles.slice(1).flatMap((profile, index) => joinRims(rimProfiles[index], profile));
     const buttons = [
-      { x: -.521, y: .52, height: .076 },
-      { x: -.521, y: .32, height: .14 },
-      { x: -.521, y: .13, height: .14 },
-      { x: .521, y: .28, height: .19 },
+      { x: -.520, y: .55, height: .082 },
+      { x: -.520, y: .36, height: .148 },
+      { x: -.520, y: .16, height: .148 },
+      { x: .520, y: .28, height: .215 },
     ].flatMap(position => {
-      const low = { ...position, width: .026, radius: .012, z: -.008 };
-      const high = { ...low, width: .023, radius: .011, z: .015 };
-      return [...joinRims(low, high), ...lid(high)];
+      const base = { ...position, width: .022, radius: .009 };
+      const lower = { ...base, z: -.026 };
+      const side = { ...base, width: .031, radius: .012, z: -.018 };
+      const shoulder = { ...side, z: .013 };
+      const upper = { ...base, z: .021 };
+      return [...lid(lower, -1), ...joinRims(lower, side), ...joinRims(side, shoulder),
+        ...joinRims(shoulder, upper), ...lid(upper)];
     });
 
     return [
-      { vertices: lid(back, -1), color: [.033, .033, .039] },
-      { vertices: joinRims(back, backEdge), color: [.075, .075, .086] },
-      { vertices: joinRims(backEdge, frontEdge), color: [.048, .048, .057] },
-      { vertices: joinRims(frontEdge, front), color: [.064, .064, .075] },
-      { vertices: lid(front), color: [.024, .024, .028] },
-      { vertices: buttons, color: [.095, .095, .106] },
+      { vertices: lid(back, -1), color: [.030, .028, .035], reflectivity: .028 },
+      { vertices: rail, color: [.080, .072, .087], reflectivity: .55 },
+      { vertices: lid({ ...glass, z: .042 }), color: [.011, .010, .013], reflectivity: .022 },
+      { vertices: buttons, color: [.074, .068, .081], reflectivity: .24 },
       { vertices: lid(screen), display: true },
     ];
   }
 
-  function buildRenderer(gl) {
+  function makeDisplay() {
+    // Power-of-two dimensions enable mipmaps in WebGL 1.
+    const image = document.createElement('canvas');
+    image.width = 1024;
+    image.height = 2048;
+    const context = image.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(screenImage, 0, 0, image.width, image.height);
+    context.fillStyle = '#000';
+    context.fillRect(0, .95 * image.height, image.width, .05 * image.height);
+
+    // Coordinates follow the original artwork, scaled to the display texture.
+    context.scale(image.width / 211, image.height / 425);
+    const icons = [
+      'M6 8H23V17Q23 22 17 22H12Q6 22 6 16ZM23 10H27Q31 10 29 15Q28 19 23 19V16Q27 16 27 13H23ZM4 24H26V26H4Z',
+      'M4 10H10L12 6H21L23 10H29V25H4ZM16.5 12A5.5 5.5 0 1 0 16.5 23A5.5 5.5 0 1 0 16.5 12Z',
+      'M15 5Q17 2 19 5V13L28 19V22L19 19V25L23 27V29L17 27L11 29V27L15 25V19L6 22V19L15 13Z',
+      'M2 16Q16 0 30 16Q16 32 2 16ZM16 9A7 7 0 1 0 16 23A7 7 0 1 0 16 9ZM16 12A4 4 0 1 0 16 20A4 4 0 1 0 16 12Z',
+      'M9 24C1 24 1 13 9 13C10 6 21 5 23 13C31 13 32 24 24 24Z',
+    ];
+    icons.forEach((path, index) => {
+      context.save();
+      context.translate(18 + index * 38.35, 147);
+      context.scale(.68, .68);
+      context.fill(new Path2D(path), 'evenodd');
+      context.restore();
+    });
+
+    const lens = context.createRadialGradient(138.8, 8.6, .3, 140, 10, 4.3);
+    lens.addColorStop(0, '#4b6884');
+    lens.addColorStop(.4, '#24374f');
+    lens.addColorStop(.7, '#11171f');
+    lens.addColorStop(1, '#08090b');
+    context.fillStyle = lens;
+    context.beginPath();
+    context.arc(140, 10, 4.3, 0, 2 * Math.PI);
+    context.fill();
+    return image;
+  }
+
+  function buildRenderer(gl, textureImage) {
     const program = gl.createProgram();
     const sources = [
       [gl.VERTEX_SHADER, `
@@ -115,6 +171,7 @@
       [gl.FRAGMENT_SHADER, `
         precision mediump float;
         uniform vec3 metal;
+        uniform float reflectivity;
         uniform bool display;
         uniform sampler2D screenTexture;
         varying vec3 surfaceNormal;
@@ -125,10 +182,14 @@
             gl_FragColor = vec4(texture2D(screenTexture, uv).rgb, 1.0);
           } else {
             vec3 n = normalize(surfaceNormal);
-            vec3 light = normalize(vec3(-0.45, 0.65, 0.8));
-            float diffuse = max(dot(n, light), 0.0);
-            float highlight = pow(max(dot(n, normalize(vec3(-0.32, 0.2, 1.0))), 0.0), 12.0);
-            gl_FragColor = vec4(clamp(metal * (0.67 + 0.58 * diffuse) + 0.12 * highlight, 0.0, 1.0), 1.0);
+            vec3 reflected = reflect(vec3(0.0, 0.0, -1.0), n);
+            float key = pow(max(dot(reflected, normalize(vec3(-0.65, 0.40, 0.68))), 0.0), 7.0);
+            float fill = pow(max(dot(reflected, normalize(vec3(0.48, -0.65, 0.53))), 0.0), 12.0);
+            float strip = pow(max(dot(reflected, normalize(vec3(0.1, 0.96, -0.24))), 0.0), 24.0);
+            vec3 reflections = key * vec3(1.0, 0.96, 0.99)
+              + fill * vec3(0.53, 0.49, 0.63) + strip * vec3(0.50, 0.52, 0.58);
+            float diffuse = 0.72 + 0.28 * max(n.z, 0.0);
+            gl_FragColor = vec4(clamp(metal * diffuse + reflectivity * reflections, 0.0, 1.0), 1.0);
           }
         }
       `],
@@ -157,7 +218,7 @@
 
     gl.useProgram(program);
     const attributes = ['position', 'normal'].map(name => gl.getAttribLocation(program, name));
-    const uniforms = Object.fromEntries(['angle', 'scale', 'screenSize', 'metal', 'display', 'screenTexture']
+    const uniforms = Object.fromEntries(['angle', 'scale', 'screenSize', 'metal', 'reflectivity', 'display', 'screenTexture']
       .map(name => [name, gl.getUniformLocation(program, name)]));
     const parts = chassis().map(({ vertices, ...material }) => {
       const buffer = gl.createBuffer();
@@ -165,14 +226,6 @@
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
       return { buffer, count: vertices.length / 6, ...material };
     });
-
-    // Power-of-two dimensions make mipmaps available in WebGL 1 for small screens.
-    const textureImage = document.createElement('canvas');
-    textureImage.width = 1024;
-    textureImage.height = 2048;
-    const textureContext = textureImage.getContext('2d');
-    textureContext.imageSmoothingQuality = 'high';
-    textureContext.drawImage(screenImage, 0, 0, textureImage.width, textureImage.height);
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -201,7 +254,10 @@
         gl.vertexAttribPointer(attributes[0], 3, gl.FLOAT, false, 24, 0);
         gl.vertexAttribPointer(attributes[1], 3, gl.FLOAT, false, 24, 12);
         gl.uniform1i(uniforms.display, Boolean(part.display));
-        if (part.color) gl.uniform3fv(uniforms.metal, part.color);
+        if (part.color) {
+          gl.uniform3fv(uniforms.metal, part.color);
+          gl.uniform1f(uniforms.reflectivity, part.reflectivity);
+        }
         gl.drawArrays(gl.TRIANGLES, 0, part.count);
       }
     };
@@ -273,12 +329,18 @@
   reducedMotion.addEventListener('change', reset);
   new ResizeObserver(resize).observe(phone);
 
+  let textureImage;
+
   async function loadModel() {
     try {
-      await screenImage.decode();
+      if (!textureImage) {
+        await screenImage.decode();
+        textureImage = makeDisplay();
+        screenImage.src = textureImage.toDataURL();
+      }
       const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
       if (!gl || gl.isContextLost()) return;
-      draw = buildRenderer(gl);
+      draw = buildRenderer(gl, textureImage);
       resize();
       phone.classList.add('is-rendered');
     } catch (error) {

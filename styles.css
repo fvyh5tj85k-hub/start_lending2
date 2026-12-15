@@ -209,16 +209,16 @@ a[href], button { cursor: pointer; }
 .about, .join { background: var(--yellow); color: var(--black); }
 
 .about {
-  --u: min(calc(100cqw / 1380), calc(max(480px, 100svh) / 766), 1.15px);
-  --frame-inset: max(0px, calc((100% - 1380 * var(--u)) / 2));
-  height: calc(766 * var(--u));
+  --u: min(calc(100cqw / 1416), calc(max(550px, 100svh) / 788), 1.15px);
+  --frame-inset: max(0px, calc((100% - 1416 * var(--u)) / 2));
+  height: calc(788 * var(--u));
 }
 
 .about-phone {
   position: absolute;
   top: 50%;
-  left: calc(var(--frame-inset) + 59 * var(--u));
-  width: calc(550 * var(--u));
+  left: calc(var(--frame-inset) + 65 * var(--u));
+  width: calc(560 * var(--u));
   aspect-ratio: 550 / 756;
   transform: translateY(-50%);
 }
@@ -230,9 +230,10 @@ a[href], button { cursor: pointer; }
   width: 62.8%;
   height: 86.7%;
   overflow: hidden;
-  border: clamp(1px, .34cqw, 5px) solid #19191d;
+  border: clamp(2px, .42cqw, 6px) solid #18171c;
   border-radius: 14.7% / 7.5%;
-  background: #fee801;
+  background: var(--black);
+  box-shadow: 0 0 0 1px #55505a, inset 0 0 0 1px #333039;
   transform: translate(-50%, -50%) rotate(14.5deg);
 }
 
@@ -251,13 +252,23 @@ a[href], button { cursor: pointer; }
 .about-phone.is-rendered .phone-poster { visibility: hidden; }
 .about-phone.is-rendered canvas { visibility: visible; }
 
-.about-copy {
+.about-content {
   position: absolute;
-  right: calc(var(--frame-inset) + 47 * var(--u) - 4px);
-  bottom: calc(62 * var(--u));
-  width: 404px;
+  left: calc(var(--frame-inset) + 615 * var(--u));
+  right: calc(var(--frame-inset) + 35 * var(--u));
+  bottom: calc(53 * var(--u));
+}
+
+.about-content h2 {
+  margin-bottom: calc(26 * var(--u));
+  font-size: calc(95 * var(--u));
+  font-weight: 900;
+  line-height: 1;
+}
+
+.about-copy {
   font-size: 30px;
-  line-height: 1.22;
+  line-height: 1.25;
 }
 
 @media (700px <= width <= 1024px) {
@@ -265,7 +276,7 @@ a[href], button { cursor: pointer; }
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .about-copy { align-self: end; }
+  .about-content { align-self: end; }
 }
 
 .benefits {
@@ -930,9 +941,14 @@ a[href], button { cursor: pointer; }
     padding: 18px 18px 38px;
   }
 
-  .about-copy {
+  .about-content {
     position: static;
-    width: min(100%, 400px);
+    width: min(100%, 460px);
+  }
+
+  .about-content h2 {
+    margin-bottom: 18px;
+    font-size: clamp(36px, 6.7vw, 66px);
   }
 
   .about-phone {
