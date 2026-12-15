@@ -350,9 +350,16 @@ a[href], button { cursor: pointer; }
 
 .tab-spine { display: none; }
 
+.folders-caption {
+  padding: 12px 16px 0;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
 @media (width > 1024px) {
   .benefits {
-    --folder-unit: min(var(--u), calc(88svh / 781));
+    --folder-unit: min(var(--u), calc(88svh / 781), calc(max(0px, 100svh - 88px) / 736));
     --folder-band: calc(781 * var(--folder-unit));
     --folder-top: calc(119 * var(--folder-unit));
     --folder-frame-width: calc(1440 * var(--folder-unit));
@@ -365,6 +372,13 @@ a[href], button { cursor: pointer; }
   }
 
   .tabs::before { content: none; }
+
+  .folders-caption {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--folder-top) + var(--folder-band));
+    padding-block-start: clamp(8px, 2svh, 22px);
+  }
 
   .tab-list {
     display: block;
@@ -435,15 +449,6 @@ a[href], button { cursor: pointer; }
 }
 
 .steps { height: calc(1015 * var(--u)); }
-
-.steps h2 {
-  position: relative;
-  top: calc(38 * var(--u));
-  text-align: center;
-  font-size: calc(30 * var(--u));
-  font-weight: 500;
-  line-height: 1.2;
-}
 
 .steps-windows {
   --hand-x: 411.5;
@@ -963,6 +968,7 @@ a[href], button { cursor: pointer; }
 
   .benefits {
     --folder-gap: 6px;
+    --folder-caption-space: 64px;
     --folder-travel: clamp(1050px, 190svh, 1680px);
     --mobile-spine: clamp(29px, 9.5cqw, 48px);
     --folder-width: min(calc(100cqw - 2 * var(--mobile-spine)), calc(76svh * 429 / 781));
@@ -971,6 +977,13 @@ a[href], button { cursor: pointer; }
   }
 
   .benefits:not(.has-scroll-folders) .tabs { height: auto; }
+
+  .has-scroll-folders .tabs {
+    height: calc(var(--folder-height) + var(--folder-caption-space));
+    top: max(0px, calc((100svh - var(--folder-height) - var(--folder-caption-space)) / 2));
+  }
+
+  .has-scroll-folders .tabs::before { bottom: var(--folder-caption-space); }
 
   .benefits:not(.has-scroll-folders) .tab-list {
     flex-direction: column;
@@ -985,6 +998,7 @@ a[href], button { cursor: pointer; }
 
   .has-scroll-folders .tab-list {
     width: 100%;
+    height: var(--folder-height);
     gap: 0;
   }
 
@@ -1022,13 +1036,6 @@ a[href], button { cursor: pointer; }
   .steps {
     height: auto;
     padding: 28px 18px 42px;
-  }
-
-  .steps h2 {
-    top: auto;
-    margin-inline: auto;
-    max-width: 24ch;
-    font-size: clamp(22px, 5vw, 30px);
   }
 
   .steps-windows {
