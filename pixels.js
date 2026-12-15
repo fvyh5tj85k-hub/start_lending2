@@ -1,9 +1,10 @@
-function createPixelField(layer, pixelClass, protectedElements) {
+function createPixelField(layer, pixelClass, protectedElements, options = {}) {
   const active = new Map();
   let running = false;
   let nextPixel;
 
   function addPixel() {
+    if (active.size >= (options.limit?.() ?? Infinity)) return;
     const bounds = layer.getBoundingClientRect();
     const blocked = [...protectedElements, ...active.keys()]
       .map(element => element.getBoundingClientRect())
@@ -50,7 +51,7 @@ function createPixelField(layer, pixelClass, protectedElements) {
   }
 
   function seedPixels() {
-    for (let index = 0; index < 6; index++) addPixel();
+    for (let index = 0; index < (options.seed?.() ?? 6); index++) addPixel();
   }
 
   function schedulePixel() {

@@ -4,6 +4,7 @@
   const canvas = phone.querySelector('canvas');
   const screenImage = phone.querySelector('.phone-poster img');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const primaryTouch = window.matchMedia('(pointer: coarse)');
   const screen = { width: .958, height: 1.948, radius: .137, z: .043 };
   const radians = Math.PI / 180;
   const restRoll = -14.5 * radians;
@@ -106,11 +107,11 @@
     ];
   }
 
-  function makeDisplay() {
+  function makeDisplay(compact) {
     // Power-of-two dimensions enable mipmaps in WebGL 1.
     const image = document.createElement('canvas');
-    image.width = 1024;
-    image.height = 2048;
+    image.width = compact ? 512 : 1024;
+    image.height = image.width * 2;
     const context = image.getContext('2d');
     context.imageSmoothingQuality = 'high';
     context.drawImage(screenImage, 0, 0, image.width, image.height);
@@ -274,10 +275,10 @@
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0, 0, 0, 0);
 
-    return (pitch, yaw) => {
+    return (pitch, yaw, roll = restRoll) => {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(uniforms.angle, pitch, yaw, restRoll);
+      gl.uniform3f(uniforms.angle, pitch, yaw, roll);
       gl.uniform2f(uniforms.scale, 610 / 505, 610 / 505 * canvas.width / canvas.height);
 
       for (const part of parts) {
@@ -301,21 +302,51 @@
   let yaw = 0;
   let targetPitch = 0;
   let targetYaw = 0;
+  let visible = false;
+  let touchUsed = false;
+  let gesture;
+  let phase = 0;
+  let touchYaw = 0;
+  let momentum = 0;
+  let scrollPitch = 0;
+  let scrollRoll = 0;
+  let scrollPosition = window.scrollY;
+  let scrollTime = performance.now();
+
+  const touchMode = () => primaryTouch.matches || touchUsed;
+  const canRender = () => draw && visible && !document.hidden;
+  const clamp = (value, limit = 1) => Math.max(-limit, Math.min(limit, value));
 
   function resize() {
     if (!draw || !phone.clientWidth || !phone.clientHeight) return;
-    const density = Math.min(window.devicePixelRatio || 1, 2);
+    const density = Math.min(window.devicePixelRatio || 1, touchMode() ? 1.5 : 2);
     canvas.width = Math.round(phone.clientWidth * density);
     canvas.height = Math.round(phone.clientHeight * density);
-    draw(pitch, yaw);
+    if (canRender()) draw(pitch, yaw);
   }
 
   function tick(time) {
     frame = 0;
-    if (!draw) return;
+    if (!canRender()) return;
     const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
     const smoothing = 1 - Math.exp(-dt / 135);
+
+    if (touchMode() && !reducedMotion.matches) {
+      phase += dt / 2400;
+      if (!gesture?.horizontal) {
+        touchYaw = clamp((touchYaw + momentum * dt) * Math.exp(-dt / 1300), maxYaw);
+        momentum *= Math.exp(-dt / 260);
+      }
+      scrollPitch *= Math.exp(-dt / 200);
+      scrollRoll *= Math.exp(-dt / 260);
+      pitch += (Math.sin(phase * .82) * .095 + scrollPitch - pitch) * smoothing;
+      yaw += (clamp(Math.sin(phase) * .22 + touchYaw, maxYaw) - yaw) * smoothing;
+      draw(pitch, yaw, restRoll + Math.cos(phase * .65) * .045 + scrollRoll);
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+
     pitch += (targetPitch - pitch) * smoothing;
     yaw += (targetYaw - yaw) * smoothing;
 
@@ -330,30 +361,86 @@
   }
 
   function wake() {
-    if (draw && !frame) frame = requestAnimationFrame(tick);
+    if (canRender() && !frame) frame = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
   }
 
   function reset() {
     targetPitch = 0;
     targetYaw = 0;
     if (reducedMotion.matches) {
+      stop();
       pitch = 0;
       yaw = 0;
-      if (draw) draw(0, 0);
+      if (canRender()) draw(0, 0);
     } else {
       wake();
     }
   }
 
   section.addEventListener('pointermove', event => {
-    if (!draw || reducedMotion.matches || event.pointerType === 'touch') return;
+    if (!draw || reducedMotion.matches || event.pointerType === 'touch' || touchMode()) return;
     const phoneRect = phone.getBoundingClientRect();
-    const clamp = value => Math.max(-1, Math.min(1, value));
 
     targetPitch = clamp(2 * (event.clientY - phoneRect.top) / phoneRect.height - 1) * maxPitch;
     targetYaw = clamp(2 * (event.clientX - phoneRect.left) / phoneRect.width - 1) * maxYaw;
     wake();
   });
+
+  phone.addEventListener('pointerdown', event => {
+    if (!canRender() || event.pointerType !== 'touch' || !event.isPrimary || reducedMotion.matches) return;
+    touchUsed = true;
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp };
+    momentum = 0;
+    wake();
+  });
+
+  phone.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    if (!gesture.horizontal) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+        gesture = undefined;
+        return;
+      }
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      gesture.horizontal = true;
+      phone.setPointerCapture(event.pointerId);
+    }
+    const angleDelta = dx / phone.clientWidth * 2;
+    touchYaw = clamp(touchYaw + angleDelta, maxYaw);
+    momentum = clamp(angleDelta / Math.max(12, event.timeStamp - gesture.time), .005);
+    gesture.x = event.clientX;
+    gesture.time = event.timeStamp;
+  });
+
+  function finishGesture(event) {
+    if (gesture?.id !== event.pointerId) return;
+    if (event.type === 'pointercancel' || event.timeStamp - gesture.time > 90) momentum = 0;
+    gesture = undefined;
+  }
+
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    phone.addEventListener(type, finishGesture);
+  }
+
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    const position = window.scrollY;
+    if (touchMode() && canRender() && !reducedMotion.matches) {
+      const speed = clamp((position - scrollPosition) / Math.max(16, now - scrollTime), 2);
+      scrollPitch = clamp(scrollPitch + speed * .085, .29);
+      scrollRoll = clamp(scrollRoll + speed * .034, .13);
+    }
+    scrollPosition = position;
+    scrollTime = now;
+  }, { passive: true });
 
   section.addEventListener('pointerleave', reset);
   window.addEventListener('blur', reset);
@@ -361,12 +448,13 @@
   new ResizeObserver(resize).observe(phone);
 
   let textureImage;
+  let requested = false;
 
   async function loadModel() {
     try {
       if (!textureImage) {
         await screenImage.decode();
-        textureImage = makeDisplay();
+        textureImage = makeDisplay(touchMode());
         screenImage.src = textureImage.toDataURL();
       }
       const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
@@ -374,26 +462,58 @@
       draw = buildRenderer(gl, textureImage);
       resize();
       phone.classList.add('is-rendered');
+      if (touchMode() && !reducedMotion.matches) wake();
     } catch (error) {
       console.warn('Не удалось отрисовать 3D-телефон.', error);
     }
   }
 
+  function initialize() {
+    if (requested) return;
+    requested = true;
+    nearby.disconnect();
+    loadModel();
+  }
+
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     draw = undefined;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    lastTime = 0;
+    stop();
     phone.classList.remove('is-rendered');
   });
 
   canvas.addEventListener('webglcontextrestored', loadModel);
 
   const nearby = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    nearby.disconnect();
-    loadModel();
+    if (touchMode()) return;
+    if (entry.isIntersecting) initialize();
   }, { rootMargin: '200px' });
   nearby.observe(phone);
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) {
+      stop();
+      gesture = undefined;
+      momentum = 0;
+      if (!touchMode()) {
+        pitch = yaw = 0;
+        targetPitch = targetYaw = 0;
+      }
+      return;
+    }
+    if (touchMode() && !draw) {
+      initialize();
+    } else if (draw && (reducedMotion.matches || !touchMode())) {
+      draw(pitch, yaw);
+    } else {
+      wake();
+    }
+  });
+  visibility.observe(phone);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (!reducedMotion.matches) wake();
+  });
 })();

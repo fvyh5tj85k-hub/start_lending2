@@ -1,8 +1,12 @@
 const hero = document.querySelector('.hero');
 const ring = hero.querySelector('.hero-ring');
 const pixelLayer = hero.querySelector('.hero-pixels');
+const compactHero = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)');
 const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
-  hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'));
+  hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'), {
+    seed: () => compactHero.matches ? 4 : 6,
+    limit: () => compactHero.matches ? 7 : Infinity,
+  });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let inView = false;

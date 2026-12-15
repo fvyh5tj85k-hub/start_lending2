@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=16">
-  <link rel="stylesheet" href="mobile.css?v=2" media="(max-width: 600px) and (orientation: portrait)">
-  <script src="pixels.js" defer></script>
-  <script src="hero.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="mobile.css?v=3" media="(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)">
+  <script src="pixels.js?v=2" defer></script>
+  <script src="hero.js?v=3" defer></script>
   <script src="assets/phone-screen.js" defer></script>
-  <script src="phone.js?v=4" defer></script>
-  <script src="folders.js?v=3" defer></script>
+  <script src="phone.js?v=5" defer></script>
+  <script src="folders.js?v=4" defer></script>
+  <script src="mobile-interactions.js" defer></script>
   <script src="windows.js" defer></script>
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <main class="landing">
@@ -63,6 +64,7 @@
           <li class="tab tab-time">
             <div class="tab-spine" aria-hidden="true">Экономия времени</div>
             <img class="tab-folder" src="assets/folder-time.svg" alt="" width="431" height="781">
+            <div class="mobile-tab-preview" aria-hidden="true"><span class="mobile-tab-title">Экономия времени</span></div>
             <div class="sr-only tab-copy" id="benefit-time">
               <h2>Экономия времени</h2>
               <p>Забудьте о бесконечном поиске, просмотре вакансий и десятках анкет. Мы берём подбор на себя, чтобы вы могли сосредоточиться на том, что действительно важно.</p>
@@ -73,6 +75,7 @@
           <li class="tab tab-match">
             <div class="tab-spine" aria-hidden="true">Точный подбор</div>
             <img class="tab-folder" src="assets/folder-match.svg" alt="" width="429" height="781">
+            <div class="mobile-tab-preview" aria-hidden="true"><span class="mobile-tab-title">Точный подбор</span></div>
             <div class="sr-only tab-copy" id="benefit-match">
               <h2>Точный подбор</h2>
               <p>Не случайные совпадения, а осознанный выбор. Мы учитываем навыки, интересы и потребности обеих сторон, чтобы находить подходящих специалистов и работодателей.</p>
@@ -83,6 +86,7 @@
           <li class="tab tab-opportunities">
             <div class="tab-spine" aria-hidden="true">Новые возможности</div>
             <img class="tab-folder" src="assets/folder-opportunities.svg" alt="" width="423" height="781">
+            <div class="mobile-tab-preview" aria-hidden="true"><span class="mobile-tab-title">Новые возможности</span></div>
             <div class="sr-only tab-copy" id="benefit-opportunities">
               <h2>Новые возможности</h2>
               <p>Отсутствие опыта не должно становиться препятствием для начала карьеры. Каждый специалист когда-то делает свой первый шаг, и мы помогаем сделать его увереннее.</p>
@@ -170,11 +174,11 @@
         <input type="hidden" name="subject" value="Новая заявка — START">
         <label class="join-field">
           <span class="sr-only">Ваше имя</span>
-          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
+          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" inputmode="text" required>
         </label>
         <label class="join-field">
           <span class="sr-only">Почта</span>
-          <input type="email" name="email" placeholder="Почта" autocomplete="email" required>
+          <input type="email" name="email" placeholder="Почта" autocomplete="email" inputmode="email" required>
         </label>
         <button class="join-submit" type="submit" aria-live="polite">Отправить</button>
         <p class="join-note">Используем ваши персональные данные только для обратной связи.</p>

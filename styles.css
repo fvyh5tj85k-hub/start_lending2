@@ -45,7 +45,11 @@ img { display: block; max-width: 100%; height: auto; }
 
 input, button { font: inherit; }
 
-.mobile-tab-toggle, .mobile-promise-toggle { display: none; }
+.mobile-tab-preview { display: none; }
+
+@media (any-pointer: coarse) {
+  .about-phone { touch-action: pan-y; }
+}
 
 a { color: inherit; text-decoration: none; }
 
@@ -256,6 +260,21 @@ a[href], button { cursor: pointer; }
 
 .about-phone.is-rendered .phone-poster { visibility: hidden; }
 .about-phone.is-rendered canvas { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .about-phone .phone-poster, .about-phone.is-rendered .phone-poster {
+    visibility: visible;
+    transition: opacity .42s ease;
+  }
+
+  .about-phone.is-rendered .phone-poster { opacity: 0; }
+  .about-phone canvas {
+    opacity: 0;
+    transition: opacity .42s ease;
+  }
+
+  .about-phone.is-rendered canvas { opacity: 1; }
+}
 
 .about-content {
   position: absolute;
