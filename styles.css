@@ -716,6 +716,16 @@ a[href], button { cursor: pointer; }
 .join-form .form-status { margin-top: calc(9 * var(--u)); }
 .form-status:empty { display: none; }
 
+.join-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: .5em;
+  margin-top: .5em;
+  font-size: clamp(12px, calc(16 * var(--u)), 20px);
+}
+
+.join-consent a { text-decoration: underline; }
+
 .footer { height: calc(1760 * var(--u)); }
 
 .footer-banner {

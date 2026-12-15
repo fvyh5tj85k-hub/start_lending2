@@ -159,8 +159,8 @@
       <div class="pixels pixels-top" aria-hidden="true"></div>
       <div class="pixels pixels-bottom" aria-hidden="true"></div>
       <h2 id="join-title"><span>Присоединяйся</span> к нам уже сейчас</h2>
-      <form class="join-form" action="https://formsubmit.co/vasilisasurovneva@yandex.ru" method="post" aria-describedby="data-note">
-        <input type="hidden" name="_subject" value="Новая заявка с лендинга START">
+      <form class="join-form" action="https://formspree.io/f/xjyrrayy" method="post" aria-describedby="data-note">
+        <input type="hidden" name="subject" value="Новая заявка — START">
         <label class="join-field">
           <span class="sr-only">Ваше имя</span>
           <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
@@ -169,8 +169,15 @@
           <span class="sr-only">Почта</span>
           <input type="email" name="email" placeholder="Почта" autocomplete="email" required>
         </label>
-        <button class="join-submit" type="submit">Отправить заявку</button>
+        <button class="join-submit" type="submit" aria-live="polite">Отправить</button>
         <p id="data-note">Используем ваши персональные данные<br class="desktop-break"> только для обратной связи.</p>
+        <!-- Для подключения укажите адрес политики и уберите внешние теги template. -->
+        <template id="join-consent-template">
+          <label class="join-consent">
+            <input type="checkbox" name="personal_data_consent" value="yes" required>
+            <span>Я даю согласие на обработку персональных данных и принимаю <a href="">политику конфиденциальности</a>.</span>
+          </label>
+        </template>
         <p class="form-status" role="status"></p>
       </form>
     </section>
