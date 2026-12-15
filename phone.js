@@ -77,25 +77,31 @@
     const glass = rimProfiles.at(-1);
     const rail = rimProfiles.slice(1).flatMap((profile, index) => joinRims(rimProfiles[index], profile));
     const buttons = [
-      { x: -.520, y: .55, height: .082 },
-      { x: -.520, y: .36, height: .148 },
-      { x: -.520, y: .16, height: .148 },
-      { x: .520, y: .28, height: .215 },
-    ].flatMap(position => {
-      const base = { ...position, width: .022, radius: .009 };
-      const lower = { ...base, z: -.026 };
-      const side = { ...base, width: .031, radius: .012, z: -.018 };
-      const shoulder = { ...side, z: .013 };
-      const upper = { ...base, z: .021 };
-      return [...lid(lower, -1), ...joinRims(lower, side), ...joinRims(side, shoulder),
-        ...joinRims(shoulder, upper), ...lid(upper)];
+      [-1, .55, .077],
+      [-1, .36, .144],
+      [-1, .16, .144],
+      [1, .28, .213],
+    ].flatMap(([side, y, height]) => {
+      // Build the rounded button face in the plane of the side rail.
+      const base = { y, height, width: .027, radius: .012, z: .519, slope: 0 };
+      const bevel = { ...base, width: .026, height: height - .001, z: .5235, slope: 28 * radians };
+      const face = {
+        ...base, width: .021, height: height - .006, radius: .010, z: .527, slope: 88 * radians,
+      };
+      const local = [...joinRims(base, bevel), ...joinRims(bevel, face), ...lid(face)];
+      const vertices = [];
+      for (let index = 0; index < local.length; index += 6) {
+        const [depth, vertical, outward, normalDepth, normalY, normalOutward] = local.slice(index, index + 6);
+        vertices.push(side * outward, vertical, depth, side * normalOutward, normalY, normalDepth);
+      }
+      return vertices;
     });
 
     return [
       { vertices: lid(back, -1), color: [.030, .028, .035], reflectivity: .028 },
       { vertices: rail, color: [.080, .072, .087], reflectivity: .55 },
       { vertices: lid({ ...glass, z: .042 }), color: [.011, .010, .013], reflectivity: .022 },
-      { vertices: buttons, color: [.074, .068, .081], reflectivity: .24 },
+      { vertices: buttons, color: [.071, .064, .078], reflectivity: .48 },
       { vertices: lid(screen), display: true },
     ];
   }
@@ -128,14 +134,33 @@
       context.restore();
     });
 
-    const lens = context.createRadialGradient(138.8, 8.6, .3, 140, 10, 4.3);
-    lens.addColorStop(0, '#4b6884');
-    lens.addColorStop(.4, '#24374f');
-    lens.addColorStop(.7, '#11171f');
-    lens.addColorStop(1, '#08090b');
+    // Replace the source artwork's edge-to-edge notch with an inset camera island.
+    context.fillStyle = '#fdec00';
+    context.fillRect(54, 0, 103, 23);
+    const cameraGlass = context.createLinearGradient(0, 7, 0, 22);
+    cameraGlass.addColorStop(0, '#222123');
+    cameraGlass.addColorStop(.32, '#121214');
+    cameraGlass.addColorStop(1, '#0b0b0d');
+    context.beginPath();
+    context.roundRect(80, 7, 51, 15, 7.5);
+    context.fillStyle = cameraGlass;
+    context.fill();
+    context.strokeStyle = '#252428';
+    context.lineWidth = .55;
+    context.stroke();
+
+    context.fillStyle = '#212633';
+    context.beginPath();
+    context.arc(122.5, 14.5, 2.85, 0, 2 * Math.PI);
+    context.fill();
+    const lens = context.createRadialGradient(121.85, 13.95, .18, 122.5, 14.5, 2.25);
+    lens.addColorStop(0, '#637e9a');
+    lens.addColorStop(.32, '#273c55');
+    lens.addColorStop(.68, '#121d2e');
+    lens.addColorStop(1, '#080b12');
     context.fillStyle = lens;
     context.beginPath();
-    context.arc(140, 10, 4.3, 0, 2 * Math.PI);
+    context.arc(122.5, 14.5, 2.25, 0, 2 * Math.PI);
     context.fill();
     return image;
   }
