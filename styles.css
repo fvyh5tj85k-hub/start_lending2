@@ -63,11 +63,13 @@ a[href], button { cursor: pointer; }
 .landing { container-type: inline-size; }
 
 .landing > * {
-  --u: calc(100cqw / 1440);
+  --u: min(calc(100cqw / 1440), 1px);
+  --frame-inset: max(0px, calc((100% - 1440 * var(--u)) / 2));
   position: relative;
 }
 
 .hero {
+  --u: min(calc(100cqw / 1440), calc(100svh / 812), 1px);
   --portrait-width: calc(631 * var(--u));
   --art-unit: calc(var(--portrait-width) / 631);
   --pixel-edge: 36;
@@ -84,21 +86,21 @@ a[href], button { cursor: pointer; }
 
 .hero-logo {
   top: calc(47 * var(--u));
-  left: calc(47 * var(--u));
+  left: calc(var(--frame-inset) + 47 * var(--u));
   width: calc(124 * var(--u));
 }
 
 .hero-tagline {
   top: calc(44 * var(--u));
-  left: calc(1041 * var(--u));
-  font-size: calc(20 * var(--u));
+  left: calc(var(--frame-inset) + 1041 * var(--u));
+  font-size: max(14px, calc(20 * var(--u)));
   line-height: 1.25;
 }
 
 .hero-art {
   position: absolute;
   top: calc(52 * var(--u));
-  left: calc(412 * var(--u));
+  left: calc(var(--frame-inset) + 412 * var(--u));
   width: var(--portrait-width);
   perspective: calc(1600 * var(--art-unit));
   perspective-origin: 50% var(--orbit-height);
@@ -183,16 +185,18 @@ a[href], button { cursor: pointer; }
 }
 
 .hero-cta {
-  top: calc(677 * var(--u));
-  left: calc(47 * var(--u));
+  bottom: calc(55 * var(--u));
+  left: calc(var(--frame-inset) + 47 * var(--u));
   display: grid;
   place-items: center;
   width: calc(313 * var(--u));
+  min-height: 44px;
   height: calc(80 * var(--u));
   border: calc(4 * var(--u)) solid;
   border-radius: calc(24 * var(--u));
   padding: calc(2 * var(--u)) calc(2 * var(--u)) 0 0;
-  font-size: calc(20 * var(--u));
+  font-size: max(14px, calc(20 * var(--u)));
+  text-align: center;
 }
 
 .hero-cta:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
@@ -204,7 +208,7 @@ a[href], button { cursor: pointer; }
 .about-label {
   position: absolute;
   top: calc(59 * var(--u));
-  left: calc(26 * var(--u));
+  left: calc(var(--frame-inset) + 26 * var(--u));
   width: calc(282 * var(--u));
   height: calc(100 * var(--u));
   display: grid;
@@ -221,7 +225,7 @@ a[href], button { cursor: pointer; }
 .about-phone {
   position: absolute;
   top: calc(27 * var(--u));
-  left: calc(933 * var(--u));
+  left: calc(var(--frame-inset) + 933 * var(--u));
   width: calc(505 * var(--u));
   aspect-ratio: 505 / 714;
 }
@@ -257,7 +261,7 @@ a[href], button { cursor: pointer; }
 .about-copy {
   position: absolute;
   top: calc(587 * var(--u));
-  left: calc(47 * var(--u));
+  left: calc(var(--frame-inset) + 47 * var(--u));
   font-size: calc(40 * var(--u));
   font-weight: 700;
   line-height: 1.25;
@@ -336,7 +340,7 @@ a[href], button { cursor: pointer; }
 
 .tab-spine { display: none; }
 
-@media (width > 760px) {
+@media (width > 1024px) {
   .benefits {
     --folder-unit: min(var(--u), calc(88svh / 781));
     --folder-band: calc(781 * var(--folder-unit));
@@ -434,6 +438,7 @@ a[href], button { cursor: pointer; }
   --hand-width: 607;
   position: absolute;
   inset: calc(86 * var(--u)) 0 0;
+  inset-inline: var(--frame-inset);
   isolation: isolate;
   overflow: clip;
 }
@@ -481,7 +486,7 @@ a[href], button { cursor: pointer; }
   position: absolute;
   inset: calc((var(--title-height) + 22) * var(--u)) calc(8 * var(--u)) auto;
   color: var(--black);
-  font-size: calc(13 * var(--u));
+  font-size: max(11px, calc(13 * var(--u)));
   font-weight: 400;
   line-height: 1.25;
 }
@@ -624,8 +629,8 @@ a[href], button { cursor: pointer; }
 .join h2 {
   position: absolute;
   top: calc(120 * var(--u));
-  left: calc(60 * var(--u));
-  right: 0;
+  left: calc(var(--frame-inset) + 60 * var(--u));
+  right: var(--frame-inset);
   text-align: center;
   font-size: calc(100 * var(--u));
   font-weight: 700;
@@ -644,26 +649,26 @@ a[href], button { cursor: pointer; }
 
 .pixels-left {
   top: calc(254 * var(--u));
-  left: calc(136 * var(--u));
+  left: calc(var(--frame-inset) + 136 * var(--u));
   box-shadow: var(--square) 0, 0 var(--square), calc(-1 * var(--square)) calc(2 * var(--square));
 }
 
 .pixels-top {
   top: calc(31 * var(--u));
-  left: calc(1193 * var(--u));
+  left: calc(var(--frame-inset) + 1193 * var(--u));
   box-shadow: var(--square) var(--square);
 }
 
 .pixels-bottom {
   top: calc(633 * var(--u));
-  left: calc(1091 * var(--u));
+  left: calc(var(--frame-inset) + 1091 * var(--u));
   box-shadow: calc(-1 * var(--square)) var(--square), var(--square) var(--square);
 }
 
 .join-form {
   position: absolute;
   top: calc(362 * var(--u));
-  left: calc(397 * var(--u));
+  left: calc(var(--frame-inset) + 397 * var(--u));
   width: calc(641 * var(--u));
 }
 
@@ -735,7 +740,8 @@ a[href], button { cursor: pointer; }
   position: absolute;
   top: calc(145 * var(--u));
   width: 100%;
-  height: auto;
+  height: calc(261 * var(--u));
+  object-fit: contain;
   pointer-events: none;
 }
 
@@ -752,7 +758,7 @@ a[href], button { cursor: pointer; }
 .promise {
   position: absolute;
   top: calc(var(--top) * var(--u));
-  left: calc(var(--left) * var(--u));
+  left: calc(var(--frame-inset) + var(--left) * var(--u));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -800,7 +806,7 @@ a[href], button { cursor: pointer; }
 .socials {
   position: absolute;
   top: calc(711 * var(--u));
-  left: calc(517 * var(--u));
+  left: calc(var(--frame-inset) + 517 * var(--u));
   width: calc(402 * var(--u));
   display: grid;
   gap: calc(37 * var(--u));
@@ -840,7 +846,7 @@ a[href], button { cursor: pointer; }
 
 .credits {
   position: absolute;
-  inset-inline: calc(56 * var(--u)) calc(62 * var(--u));
+  inset-inline: calc(var(--frame-inset) + 56 * var(--u)) calc(var(--frame-inset) + 62 * var(--u));
   bottom: calc(49 * var(--u));
   display: flex;
   justify-content: space-between;
@@ -857,7 +863,7 @@ a[href], button { cursor: pointer; }
   text-align: right;
 }
 
-@media (width > 760px) {
+@media (width > 1024px) {
   .about-label {
     padding-block-start: calc(2 * var(--u));
     padding-inline-start: calc(17 * var(--u));
@@ -878,11 +884,22 @@ a[href], button { cursor: pointer; }
   }
 }
 
-@media (max-width: 760px) {
+@media (1024px < width <= 1200px) {
+  .window-copy {
+    top: calc((var(--title-height) + 17) * var(--u));
+    line-height: 1.2;
+  }
+
+  .window-copy .desktop-break { display: none; }
+  .window-copy p { margin-top: calc(12 * var(--u)); }
+  .window-copy h3 + p { margin-block-end: calc(14 * var(--u)); }
+}
+
+@media (max-width: 1024px) {
   .desktop-break { display: none; }
 
   .hero {
-    --portrait-width: min(calc(95cqw - 34.2px), 430px);
+    --portrait-width: min(calc(95cqw - 34.2px), 430px, max(180px, calc((100svh - 225px) * 631 / 733)));
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 24px 12px;
@@ -912,6 +929,7 @@ a[href], button { cursor: pointer; }
   .hero-cta {
     grid-column: 1 / -1;
     width: fit-content;
+    max-width: 100%;
     min-height: 48px;
     height: auto;
     padding: 10px 15px;
@@ -1036,6 +1054,8 @@ a[href], button { cursor: pointer; }
     left: calc(50% + (var(--mobile-center, 0) - var(--frame-width) / 2) * var(--u));
   }
 
+  .window-profile { --frame-height: 390; }
+
   .window-montage {
     --u: var(--montage-unit);
     top: calc(402 * var(--layout-unit) + (var(--y) - 236) * var(--u));
@@ -1046,7 +1066,7 @@ a[href], button { cursor: pointer; }
 
   .window-copy {
     top: calc((var(--title-height) + 18) * var(--u));
-    font-size: max(11px, calc(13 * var(--u)));
+    font-size: max(11px, calc(14 * var(--u)));
   }
 
   .window-copy p { margin-top: calc(13 * var(--u)); }
@@ -1054,7 +1074,7 @@ a[href], button { cursor: pointer; }
 
   .steps-folders { width: calc(var(--image-width) * var(--u) * .59); }
   .steps-folders-left { --x: 0; --y: 349; }
-  .steps-folders-right { --x: 278; --y: 700; }
+  .steps-folders-right { inset-inline: auto 0; --y: 700; }
   .steps-folders-bottom { --x: 178; --y: 706; }
 
   .join {
@@ -1066,7 +1086,7 @@ a[href], button { cursor: pointer; }
   .join h2 {
     position: static;
     width: auto;
-    font-size: clamp(29px, 8.3vw, 64px);
+    font-size: clamp(24px, 8.3vw, 64px);
     line-height: .96;
   }
 
@@ -1117,6 +1137,7 @@ a[href], button { cursor: pointer; }
   .footer-banner {
     position: static;
     width: calc(100% + 36px);
+    height: auto;
     max-width: none;
     margin-inline: -18px;
   }
@@ -1175,4 +1196,12 @@ a[href], button { cursor: pointer; }
 
   .credits img { width: min(47%, 240px); }
   .credits p { font-size: clamp(13px, 3.7vw, 24px); }
+}
+
+@media (max-width: 1024px) and (orientation: landscape) and (max-height: 520px) {
+  .hero {
+    --portrait-width: min(calc(95cqw - 34.2px), calc(58svh * 631 / 733));
+    gap: 12px;
+    padding-block: 14px;
+  }
 }
