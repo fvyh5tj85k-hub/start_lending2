@@ -1,0 +1,91 @@
+(() => {
+  const section = document.querySelector('.benefits');
+  const stage = section.querySelector('.tabs');
+  const folders = [...stage.querySelectorAll('.tab')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Each folder gets a separate opening and closing phase before the next one starts.
+  const intervals = [
+    [.025, .145, .19, .31],
+    [.355, .48, .525, .645],
+    [.69, .815, .86, .98],
+  ];
+  let frame = 0;
+  let lastTime = 0;
+  let currentProgress;
+  let targetProgress;
+  let needsMeasurement = true;
+
+  function easeBetween(progress, start, end) {
+    const fraction = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+    return fraction * fraction * (3 - 2 * fraction);
+  }
+
+  function readProgress() {
+    const sectionTopPadding = parseFloat(getComputedStyle(section).paddingTop);
+    const sectionBounds = section.getBoundingClientRect();
+    const travel = sectionBounds.height - stage.getBoundingClientRect().height - sectionTopPadding;
+    const stickyTop = parseFloat(getComputedStyle(stage).top);
+    if (!travel || !Number.isFinite(stickyTop)) return 0;
+
+    const start = sectionBounds.top + sectionTopPadding - stickyTop;
+    return Math.max(0, Math.min(1, -start / travel));
+  }
+
+  function render(progress) {
+    let total = 0;
+    folders.forEach((folder, index) => {
+      const [opening, opened, closing, closed] = intervals[index];
+      const amount = easeBetween(progress, opening, opened) - easeBetween(progress, closing, closed);
+      folder.style.setProperty('--open', amount);
+      total += amount;
+    });
+    stage.style.setProperty('--folder-total', total);
+  }
+
+  function update(time) {
+    frame = 0;
+    if (reducedMotion.matches) return;
+    if (needsMeasurement) {
+      targetProgress = readProgress();
+      needsMeasurement = false;
+    }
+
+    const previous = currentProgress;
+    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
+    currentProgress ??= targetProgress;
+    currentProgress += (targetProgress - currentProgress) * (1 - Math.exp(-elapsed / 105));
+
+    if (Math.abs(targetProgress - currentProgress) < .001) {
+      currentProgress = targetProgress;
+      lastTime = 0;
+    } else {
+      lastTime = time;
+      frame = requestAnimationFrame(update);
+    }
+    if (previous !== currentProgress) render(currentProgress);
+  }
+
+  function requestUpdate() {
+    needsMeasurement = true;
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function syncMotion() {
+    const animated = !reducedMotion.matches;
+    section.classList.toggle('has-scroll-folders', animated);
+    currentProgress = undefined;
+    lastTime = 0;
+    if (animated) {
+      requestUpdate();
+    } else {
+      folders.forEach(folder => folder.style.removeProperty('--open'));
+      stage.style.removeProperty('--folder-total');
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
+})();

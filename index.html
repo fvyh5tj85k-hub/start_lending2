@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
+  <title>start — начни здесь и сейчас</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="hero.js" defer></script>
+  <script src="assets/phone-screen.js" defer></script>
+  <script src="phone.js" defer></script>
+  <script src="folders.js" defer></script>
+  <script src="windows.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero-logo"><img src="assets/start-logo.svg" alt="start" width="124" height="46"></h1>
+      <p class="hero-tagline" id="hero-title">Платформа, созданная для удачных<br class="desktop-break"> сделок без лишней траты времени.</p>
+      <div class="hero-art">
+        <img class="hero-portrait" src="assets/hero-portrait.png" alt="Портрет молодого человека" width="631" height="733" fetchpriority="high">
+        <div class="hero-orbit-still" aria-hidden="true">
+          <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
+          <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><div class="hero-ring"></div></div>
+        <div class="hero-pixels-still" aria-hidden="true">
+          <span class="hero-pixel" style="--x: 26.3%; --y: 30%"></span>
+          <span class="hero-pixel" style="--x: 31.4%; --y: 30%"></span>
+          <span class="hero-pixel" style="--x: 26.3%; --y: 34.4%"></span>
+          <span class="hero-pixel" style="--x: 21.2%; --y: 38.8%"></span>
+          <span class="hero-pixel" style="--x: 51.8%; --y: 45.7%"></span>
+          <span class="hero-pixel" style="--x: 56.9%; --y: 50.1%"></span>
+          <span class="hero-pixel" style="--x: 62%; --y: 45.7%"></span>
+          <span class="hero-pixel" style="--x: 61.8%; --y: 54.6%"></span>
+          <span class="hero-pixel" style="--x: 80.4%; --y: 41%"></span>
+          <span class="hero-pixel" style="--x: 21.2%; --y: 59.8%"></span>
+          <span class="hero-pixel" style="--x: 26.3%; --y: 64.2%"></span>
+        </div>
+      </div>
+      <div class="hero-pixels" aria-hidden="true"></div>
+      <a class="hero-cta" href="#join">start – начни здесь и сейчас</a>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="about-label" id="about-title">Кто мы? Что мы?<br>Для чего мы?</h2>
+      <div class="about-phone" role="img" aria-label="Телефон с интерфейсом start и кнопками «Найти стажировку» и «Найти стажёра»">
+        <div class="phone-poster" aria-hidden="true"><img alt="" width="621" height="1249"></div>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <p class="about-copy"><strong>start</strong> - это платформа, которая поможет вам<br class="desktop-break"> совершить удачную сделку, не потратив<br class="desktop-break"> ни секунды времени на самостоятельный отбор.</p>
+    </section>
+
+    <section class="benefits" aria-label="Преимущества платформы">
+      <div class="tabs">
+        <ul class="tab-list">
+          <li class="tab tab-time">
+            <div class="tab-spine" aria-hidden="true">Экономия времени</div>
+            <img class="tab-folder" src="assets/folder-time.svg" alt="" width="429" height="781">
+            <div class="sr-only">
+              <h2>Экономия времени</h2>
+              <p>Забудьте о бесконечном поиске, просмотре вакансий и десятках анкет. Мы берём подбор на себя, чтобы вы могли сосредоточиться на том, что действительно важно.</p>
+              <p>Вместо самостоятельного поиска подходящих предложений достаточно заполнить анкету и рассказать о своих потребностях. Алгоритм отберёт наиболее подходящие варианты.</p>
+              <p>Меньше времени на поиск, больше времени на развитие, работу и реализацию идей.</p>
+            </div>
+          </li>
+          <li class="tab tab-match">
+            <div class="tab-spine" aria-hidden="true">Точный подбор</div>
+            <img class="tab-folder" src="assets/folder-match.svg" alt="" width="429" height="781">
+            <div class="sr-only">
+              <h2>Точный подбор</h2>
+              <p>Не случайные совпадения, а осознанный выбор. Мы учитываем навыки, интересы и потребности обеих сторон, чтобы находить подходящих специалистов и работодателей.</p>
+              <p>Мы стремимся выйти за рамки привычного поиска по ключевым словам. В основе подбора лежат ваши цели, профессиональные интересы, требования и ожидания от совместной работы.</p>
+              <p>Вместо сотен нерелевантных предложений — персональная подборка возможностей, которые подходят именно вам.</p>
+            </div>
+          </li>
+          <li class="tab tab-opportunities">
+            <div class="tab-spine" aria-hidden="true">Новые возможности</div>
+            <img class="tab-folder" src="assets/folder-opportunities.svg" alt="" width="423" height="779">
+            <div class="sr-only">
+              <h2>Новые возможности</h2>
+              <p>Отсутствие опыта не должно становиться препятствием для начала карьеры. Каждый специалист когда-то делает свой первый шаг, и мы помогаем сделать его увереннее.</p>
+              <p>Начинающие специалисты получают возможность проявить себя, поработать над реальными задачами, пополнить портфолио и приобрести профессиональный опыт.</p>
+              <p>Для работодателей это возможность открыть новые таланты, найти людей со свежим взглядом и нестандартным мышлением. Ведь потенциал не измеряется лишь годами опыта.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Создано на основе реальных потребностей.</h2>
+      <p class="sr-only" id="steps-drag-help">Перетащите окно за верхнюю панель или переместите его клавишами со стрелками.</p>
+      <div class="steps-windows">
+        <img class="steps-folders steps-folders-left" src="assets/windows/folders-left.png" alt="" width="222" height="152" draggable="false">
+        <img class="steps-folders steps-folders-right" src="assets/windows/folders-right.png" alt="" width="260" height="270" draggable="false">
+        <img class="steps-folders steps-folders-bottom" src="assets/windows/folders-bottom.png" alt="" width="202" height="212" draggable="false">
+        <article class="desktop-window window-profile" aria-labelledby="step-profile-title">
+          <img class="window-art" src="assets/windows/text.png" alt="" width="476" height="476" draggable="false">
+          <div class="window-copy">
+            <h3 id="step-profile-title">(01) Создай профиль</h3>
+            <p>Расскажи о себе и о своих интересах.</p>
+            <p>Самый первый шаг – это создание профиля:<br class="desktop-break"> либо демонстрация навыков, портфолио,<br class="desktop-break"> основная цель, либо анкета и запрос.</p>
+            <p>Мы решили, что это необходимо для быстрой<br class="desktop-break"> оценки друг друга с обеих сторон, ведь<br class="desktop-break"> при подборе очень важно сразу понимать,<br class="desktop-break"> с кем и с чем мы имеем дело.</p>
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Создай профиль»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </article>
+        <article class="desktop-window window-matches" aria-labelledby="step-matches-title">
+          <img class="window-art" src="assets/windows/text.png" alt="" width="476" height="476" draggable="false">
+          <div class="window-copy">
+            <h3 id="step-matches-title">(02) Получи подборку</h3>
+            <p>Алгоритм подберет то, что тебе нужно.</p>
+            <p>В первую очередь, мы акцентировали внимание<br class="desktop-break"> на проблеме, связанной с тратой времени<br class="desktop-break"> на бесконечные подборки, изучение рынка, разбор<br class="desktop-break"> профилей и на договоренности.</p>
+            <p>Наша платформа сделает все за вас: мы подберем<br class="desktop-break"> именно то, что подходит вам по вашим интересам,<br class="desktop-break"> запросам. Не тратьте свое время зря.</p>
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Получи подборку»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </article>
+        <article class="desktop-window window-work" aria-labelledby="step-work-title">
+          <img class="window-art" src="assets/windows/text.png" alt="" width="476" height="476" draggable="false">
+          <div class="window-copy">
+            <h3 id="step-work-title">(03) Начинай работать!</h3>
+            <p>Свяжись с будущим коллегой.</p>
+            <p>Самый первый шаг – это создание профиля:<br class="desktop-break"> либо демонстрация навыков, портфолио, основная<br class="desktop-break"> цель, либо анкета и запрос.</p>
+            <p>Мы решили, что это необходимо для быстрой оценки<br class="desktop-break"> друг друга с обеих сторон, ведь<br class="desktop-break"> при подборе очень важно сразу понимать,<br class="desktop-break"> с кем и с чем мы имеем дело.</p>
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Начинай работать»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </article>
+        <div class="desktop-window window-montage window-blank">
+          <img class="window-art" src="assets/windows/blank.png" alt="" width="267" height="178" draggable="false">
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Жёлтое окно»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </div>
+        <div class="desktop-window window-montage window-hand-left">
+          <img class="window-art" src="assets/windows/hand-left.png" alt="" width="192" height="255" draggable="false">
+          <div class="window-picture">
+            <img src="assets/windows/hand.png" alt="" width="604" height="526" draggable="false">
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Изображение руки, первое окно»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </div>
+        <div class="desktop-window window-montage window-hand-right">
+          <img class="window-art" src="assets/windows/hand-right.png" alt="" width="468" height="312" draggable="false">
+          <div class="window-picture">
+            <img src="assets/windows/hand.png" alt="" width="604" height="526" draggable="false">
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Изображение руки, второе окно»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </div>
+        <div class="desktop-window window-montage window-hand-middle">
+          <img class="window-art" src="assets/windows/hand-middle.png" alt="" width="306" height="306" draggable="false">
+          <div class="window-picture">
+            <img src="assets/windows/hand.png" alt="" width="604" height="526" draggable="false">
+          </div>
+          <button class="window-titlebar" type="button" aria-label="Переместить окно «Изображение руки, третье окно»" aria-describedby="steps-drag-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="pixels pixels-left" aria-hidden="true"></div>
+      <div class="pixels pixels-top" aria-hidden="true"></div>
+      <div class="pixels pixels-bottom" aria-hidden="true"></div>
+      <h2 id="join-title"><span>Присоединяйся</span> к нам уже сейчас</h2>
+      <form class="join-form" action="https://formsubmit.co/vasilisasurovneva@yandex.ru" method="post" aria-describedby="data-note">
+        <input type="hidden" name="_subject" value="Новая заявка с лендинга START">
+        <label class="join-field">
+          <span class="sr-only">Ваше имя</span>
+          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
+        </label>
+        <label class="join-field">
+          <span class="sr-only">Почта</span>
+          <input type="email" name="email" placeholder="Почта" autocomplete="email" required>
+        </label>
+        <button class="join-submit" type="submit">Отправить заявку</button>
+        <p id="data-note">Используем ваши персональные данные<br class="desktop-break"> только для обратной связи.</p>
+        <p class="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <img class="footer-banner footer-banner-still" src="assets/start-banner.png" alt="" width="1440" height="261" loading="lazy">
+      <svg class="footer-banner footer-banner-motion" viewBox="0 0 1440 261" width="1440" height="261" aria-hidden="true">
+        <defs>
+          <path id="footer-arc" d="M -280 185 Q 720 -5 1720 185"/>
+          <image id="footer-wordmark" href="assets/start-logo.svg" x="-224" y="-83" width="448" height="166"/>
+        </defs>
+        <g>
+          <use href="#footer-wordmark"/>
+          <animateMotion dur="28s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+        </g>
+        <g>
+          <use href="#footer-wordmark"/>
+          <animateMotion dur="28s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+        </g>
+        <g>
+          <use href="#footer-wordmark"/>
+          <animateMotion dur="28s" begin="-14s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+        </g>
+        <g>
+          <use href="#footer-wordmark"/>
+          <animateMotion dur="28s" begin="-21s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+        </g>
+      </svg>
+      <ul class="promise-list">
+        <li class="promise promise-work">
+          <img src="assets/icon-work.png" alt="" width="105" height="99" loading="lazy">
+          <p>поможем найти<br>работу</p>
+        </li>
+        <li class="promise promise-deal">
+          <img src="assets/icon-deal.png" alt="" width="110" height="80" loading="lazy">
+          <p>организуем<br>удобную сделку</p>
+        </li>
+        <li class="promise promise-time">
+          <img src="assets/icon-time.png" alt="" width="99" height="97" loading="lazy">
+          <p>сохраним<br>ваше время</p>
+        </li>
+      </ul>
+      <div class="socials" aria-label="Социальные сети">
+        <a class="social" href="https://t.me/ssttaarrtttt">telegram<span class="arrow" aria-hidden="true"></span></a>
+        <a class="social" href="https://dzen.ru/id/6ad79a6e917ca0047ca8cff7?share_to=link">наш дзен<span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="credits">
+        <img src="assets/hse-logo.png" alt="HSE University" width="647" height="159" loading="lazy">
+        <p><span class="credits-group">Б25Д311</span><br>Суровнева Василиса</p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
