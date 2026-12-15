@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script src="pixels.js" defer></script>
   <script src="hero.js?v=2" defer></script>
   <script src="assets/phone-screen.js" defer></script>
   <script src="phone.js?v=3" defer></script>
-  <script src="folders.js" defer></script>
+  <script src="folders.js?v=2" defer></script>
   <script src="windows.js" defer></script>
   <script src="script.js?v=2" defer></script>
 </head>
@@ -89,7 +89,7 @@
             </div>
           </li>
         </ul>
-        <p class="folders-caption">Создано на основе реальных потребностей.</p>
+        <p class="folders-caption">Создано на основе реальных потребностей</p>
       </div>
     </section>
 
@@ -187,46 +187,74 @@
     </section>
 
     <footer class="footer">
-      <img class="footer-banner footer-banner-still" src="assets/start-banner.png" alt="" width="1440" height="261" loading="lazy">
-      <svg class="footer-banner footer-banner-motion" viewBox="0 0 1440 261" width="1440" height="261" aria-hidden="true">
-        <defs>
-          <path id="footer-arc" d="M -280 185 Q 720 -5 1720 185"/>
-          <image id="footer-wordmark" href="assets/start-logo.svg" x="-224" y="-83" width="448" height="166"/>
-        </defs>
-        <g>
-          <use href="#footer-wordmark"/>
-          <animateMotion dur="28s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
-        </g>
-        <g>
-          <use href="#footer-wordmark"/>
-          <animateMotion dur="28s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
-        </g>
-        <g>
-          <use href="#footer-wordmark"/>
-          <animateMotion dur="28s" begin="-14s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
-        </g>
-        <g>
-          <use href="#footer-wordmark"/>
-          <animateMotion dur="28s" begin="-21s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
-        </g>
-      </svg>
-      <ul class="promise-list">
-        <li class="promise promise-work">
-          <img src="assets/icon-work.png" alt="" width="105" height="99" loading="lazy">
-          <p>поможем найти<br>работу</p>
-        </li>
-        <li class="promise promise-deal">
-          <img src="assets/icon-deal.png" alt="" width="110" height="80" loading="lazy">
-          <p>организуем<br>удобную сделку</p>
-        </li>
-        <li class="promise promise-time">
-          <img src="assets/icon-time.png" alt="" width="99" height="97" loading="lazy">
-          <p>сохраним<br>ваше время</p>
-        </li>
-      </ul>
-      <div class="socials" aria-label="Социальные сети">
-        <a class="social" href="https://t.me/ssttaarrtttt">telegram<span class="arrow" aria-hidden="true"></span></a>
-        <a class="social" href="https://dzen.ru/id/6ad79a6e917ca0047ca8cff7?share_to=link">наш дзен<span class="arrow" aria-hidden="true"></span></a>
+      <div class="footer-sequence">
+        <div class="footer-stage">
+          <img class="footer-banner footer-banner-still" src="assets/start-banner.png" alt="" width="1440" height="261" loading="lazy">
+          <svg class="footer-banner footer-banner-motion" viewBox="0 0 1440 261" width="1440" height="261" aria-hidden="true">
+            <defs>
+              <path id="footer-arc" d="M -280 185 Q 720 -5 1720 185"/>
+              <image id="footer-wordmark" href="assets/start-logo.svg" x="-224" y="-83" width="448" height="166"/>
+            </defs>
+            <g>
+              <use href="#footer-wordmark"/>
+              <animateMotion dur="28s" begin="0s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+            </g>
+            <g>
+              <use href="#footer-wordmark"/>
+              <animateMotion dur="28s" begin="-7s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+            </g>
+            <g>
+              <use href="#footer-wordmark"/>
+              <animateMotion dur="28s" begin="-14s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+            </g>
+            <g>
+              <use href="#footer-wordmark"/>
+              <animateMotion dur="28s" begin="-21s" repeatCount="indefinite" rotate="auto"><mpath href="#footer-arc"/></animateMotion>
+            </g>
+          </svg>
+          <ul class="promise-list">
+            <li class="promise promise-work">
+              <div class="promise-card">
+                <div class="promise-question">
+                  <img src="assets/icon-work.png" alt="" width="105" height="99" loading="lazy">
+                  <p>Как мы поможем<br>найти работу?</p>
+                </div>
+                <ol class="promise-answer">
+                  <li>Пройдите быстрое анкетирование</li>
+                  <li>Платформа подберет<br class="desktop-break"> вам нужных кандидатов</li>
+                </ol>
+              </div>
+            </li>
+            <li class="promise promise-deal">
+              <div class="promise-card">
+                <div class="promise-question">
+                  <img src="assets/icon-deal.png" alt="" width="110" height="80" loading="lazy">
+                  <p>Как организуем<br>вам удобную сделку?</p>
+                </div>
+                <ol class="promise-answer">
+                  <li>Просмотрите профили из вашего подбора</li>
+                  <li>Напишите тому, с кем хотели бы работать</li>
+                </ol>
+              </div>
+            </li>
+            <li class="promise promise-time">
+              <div class="promise-card">
+                <div class="promise-question">
+                  <img src="assets/icon-time.png" alt="" width="99" height="97" loading="lazy">
+                  <p>Как мы сохраним<br>ваше время?</p>
+                </div>
+                <ol class="promise-answer">
+                  <li>Не перебираете сотни<br class="desktop-break"> разных анкет</li>
+                  <li>Нужная информация<br class="desktop-break"> теперь в одном месте</li>
+                </ol>
+              </div>
+            </li>
+          </ul>
+          <div class="socials" aria-label="Социальные сети">
+            <a class="social" href="https://t.me/ssttaarrtttt">telegram<span class="arrow" aria-hidden="true"></span></a>
+            <a class="social" href="https://dzen.ru/id/6ad79a6e917ca0047ca8cff7?share_to=link">наш дзен<span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
       </div>
       <div class="credits">
         <img src="assets/hse-logo.png" alt="HSE University" width="647" height="159" loading="lazy">

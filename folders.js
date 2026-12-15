@@ -1,7 +1,4 @@
-(() => {
-  const section = document.querySelector('.benefits');
-  const stage = section.querySelector('.tabs');
-  const folders = [...stage.querySelectorAll('.tab')];
+function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Each folder gets a separate opening and closing phase before the next one starts.
@@ -34,13 +31,13 @@
 
   function render(progress) {
     let total = 0;
-    folders.forEach((folder, index) => {
+    panels.forEach((panel, index) => {
       const [opening, opened, closing, closed] = intervals[index];
       const amount = easeBetween(progress, opening, opened) - easeBetween(progress, closing, closed);
-      folder.style.setProperty('--open', amount);
+      panel.style.setProperty('--open', amount);
       total += amount;
     });
-    stage.style.setProperty('--folder-total', total);
+    onProgress(progress, total);
   }
 
   function update(time) {
@@ -73,14 +70,14 @@
 
   function syncMotion() {
     const animated = !reducedMotion.matches;
-    section.classList.toggle('has-scroll-folders', animated);
+    section.classList.toggle(motionClass, animated);
     currentProgress = undefined;
     lastTime = 0;
     if (animated) {
       requestUpdate();
     } else {
-      folders.forEach(folder => folder.style.removeProperty('--open'));
-      stage.style.removeProperty('--folder-total');
+      panels.forEach(panel => panel.style.removeProperty('--open'));
+      onProgress(0, 0);
     }
   }
 
@@ -88,4 +85,19 @@
   window.addEventListener('resize', requestUpdate);
   reducedMotion.addEventListener('change', syncMotion);
   syncMotion();
-})();
+}
+
+const benefitsSection = document.querySelector('.benefits');
+const benefitsStage = benefitsSection.querySelector('.tabs');
+bindScrollPanels(benefitsSection, benefitsStage, [...benefitsStage.querySelectorAll('.tab')],
+  'has-scroll-folders', (_, total) => benefitsStage.style.setProperty('--folder-total', total));
+
+const footerSequence = document.querySelector('.footer-sequence');
+const footerStage = footerSequence.querySelector('.footer-stage');
+const footerCards = [...footerStage.querySelectorAll('.promise')];
+bindScrollPanels(footerSequence, footerStage, footerCards, 'has-scroll-cards', progress => {
+  const active = Math.min(footerCards.length - 1, Math.floor(progress * footerCards.length));
+  footerCards.forEach((card, index) => {
+    card.toggleAttribute('data-current', index === active);
+  });
+});
