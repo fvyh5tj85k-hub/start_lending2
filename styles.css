@@ -761,12 +761,6 @@ a[href], button { cursor: pointer; }
 
 .footer {
   --footer-travel: clamp(1350px, 210svh, 2000px);
-  min-height: calc(1615 * var(--u));
-  padding-bottom: calc(450 * var(--u));
-}
-
-.footer:has(.has-scroll-cards) {
-  min-height: calc(var(--footer-travel) + 100svh);
 }
 
 .footer-sequence.has-scroll-cards::after {
@@ -880,7 +874,7 @@ a[href], button { cursor: pointer; }
 .promise-work {
   --top: 413;
   --left: 53;
-  --icon-width: 105;
+  --icon-width: 100;
   --icon-top: 34;
   --copy-gap: 25;
 }
@@ -888,7 +882,7 @@ a[href], button { cursor: pointer; }
 .promise-deal {
   --top: 286;
   --left: 503;
-  --icon-width: 110;
+  --icon-width: 104;
   --icon-top: 39;
   --copy-gap: 21;
 }
@@ -896,7 +890,7 @@ a[href], button { cursor: pointer; }
 .promise-time {
   --top: 413;
   --left: 953;
-  --icon-width: 99;
+  --icon-width: 93;
   --icon-top: 36;
   --copy-gap: 25;
 }
@@ -943,16 +937,18 @@ a[href], button { cursor: pointer; }
 }
 
 .credits {
-  position: absolute;
-  inset-inline: calc(var(--frame-inset) + 56 * var(--u)) calc(var(--frame-inset) + 62 * var(--u));
-  bottom: calc(49 * var(--u));
+  --u: min(calc(100cqw / 1440), 1.25px);
+  --frame-inset: max(0px, calc((100cqw - 1440 * var(--u)) / 2));
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: calc(24 * var(--u));
+  min-height: 100dvh;
+  padding-block: 24px calc(39 * var(--u));
+  padding-inline: calc(var(--frame-inset) + 54 * var(--u)) calc(var(--frame-inset) + 49 * var(--u));
 }
 
-.credits img { width: calc(647 * var(--u)); }
+.credits img { width: calc(646 * var(--u)); }
 
 .credits p {
   font-size: calc(50 * var(--u));
@@ -1209,10 +1205,7 @@ a[href], button { cursor: pointer; }
 
   .footer {
     --footer-travel: clamp(1050px, 190svh, 1680px);
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: 0 18px 24px;
+    padding-inline: 18px;
   }
 
   .footer-stage {
@@ -1289,10 +1282,8 @@ a[href], button { cursor: pointer; }
   .arrow { --u: .4px; }
 
   .credits {
-    position: static;
     gap: 12px;
-    margin-top: auto;
-    padding-top: 86px;
+    padding: 24px 0;
   }
 
   .credits img { width: min(47%, 240px); }
