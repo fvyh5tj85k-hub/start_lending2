@@ -203,10 +203,16 @@
         varying vec2 uv;
 
         void main() {
+          vec3 n = normalize(surfaceNormal);
           if (display) {
-            gl_FragColor = vec4(texture2D(screenTexture, uv).rgb, 1.0);
+            vec3 pixels = texture2D(screenTexture, uv).rgb;
+            // A soft studio-light reflection sweeps across the glass as the normal tilts.
+            float tilt = smoothstep(0.10, 0.62, length(n.xy));
+            float sweep = uv.x + 0.36 * (uv.y - 0.5) - 0.5 - 0.48 * n.x + 0.18 * n.y;
+            float band = 1.0 - smoothstep(0.03, 0.24, abs(sweep));
+            float reflection = 0.065 * tilt * band;
+            gl_FragColor = vec4(mix(pixels, vec3(0.91, 0.94, 1.0), reflection), 1.0);
           } else {
-            vec3 n = normalize(surfaceNormal);
             vec3 reflected = reflect(vec3(0.0, 0.0, -1.0), n);
             float key = pow(max(dot(reflected, normalize(vec3(-0.65, 0.40, 0.68))), 0.0), 7.0);
             float fill = pow(max(dot(reflected, normalize(vec3(0.48, -0.65, 0.53))), 0.0), 12.0);
