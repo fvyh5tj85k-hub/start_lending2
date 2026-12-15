@@ -69,12 +69,14 @@ a[href], button { cursor: pointer; }
 }
 
 .hero {
-  --u: min(calc(100cqw / 1440), calc(100svh / 812), 1px);
-  --portrait-width: calc(631 * var(--u));
+  --u: min(calc(100cqw / 1440), calc(100svh / 812));
+  --portrait-width: calc(698 * var(--u));
   --art-unit: calc(var(--portrait-width) / 631);
+  --cta-height: max(48px, calc(80 * var(--u)));
+  --cta-bottom: calc(52 * var(--u));
   --pixel-edge: 36;
   --pixel-size: calc(var(--pixel-edge) * var(--art-unit));
-  --orbit-height: calc(170 * var(--art-unit));
+  --orbit-height: calc(202 * var(--art-unit));
   height: calc(812 * var(--u));
   isolation: isolate;
 }
@@ -91,16 +93,16 @@ a[href], button { cursor: pointer; }
 }
 
 .hero-tagline {
-  top: calc(44 * var(--u));
-  left: calc(var(--frame-inset) + 1041 * var(--u));
-  font-size: max(14px, calc(20 * var(--u)));
+  bottom: calc(var(--cta-bottom) + var(--cta-height) + 35 * var(--u));
+  left: calc(var(--frame-inset) + 46 * var(--u));
+  font-size: 20px;
   line-height: 1.25;
 }
 
 .hero-art {
   position: absolute;
-  top: calc(52 * var(--u));
-  left: calc(var(--frame-inset) + 412 * var(--u));
+  bottom: 0;
+  left: calc(var(--frame-inset) + 640 * var(--u));
   width: var(--portrait-width);
   perspective: calc(1600 * var(--art-unit));
   perspective-origin: 50% var(--orbit-height);
@@ -185,21 +187,24 @@ a[href], button { cursor: pointer; }
 }
 
 .hero-cta {
-  bottom: calc(55 * var(--u));
-  left: calc(var(--frame-inset) + 47 * var(--u));
+  bottom: var(--cta-bottom);
+  left: calc(var(--frame-inset) + 46 * var(--u));
   display: grid;
   place-items: center;
-  width: calc(313 * var(--u));
-  min-height: 44px;
-  height: calc(80 * var(--u));
-  border: calc(4 * var(--u)) solid;
-  border-radius: calc(24 * var(--u));
-  padding: calc(2 * var(--u)) calc(2 * var(--u)) 0 0;
-  font-size: max(14px, calc(20 * var(--u)));
+  width: max(218px, calc(352 * var(--u)));
+  height: var(--cta-height);
+  border: 2px solid var(--yellow);
+  border-radius: max(16px, calc(25 * var(--u)));
+  background: var(--yellow);
+  color: var(--black);
+  padding: 0 12px;
+  font-size: 30px;
+  line-height: 1.1;
   text-align: center;
 }
 
-.hero-cta:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+.hero-cta:hover { background: var(--black); color: var(--yellow); }
+.hero-cta:focus-visible { outline-color: var(--yellow); }
 
 .about, .join { background: var(--yellow); color: var(--black); }
 
@@ -899,10 +904,11 @@ a[href], button { cursor: pointer; }
   .desktop-break { display: none; }
 
   .hero {
-    --portrait-width: min(calc(95cqw - 34.2px), 430px, max(180px, calc((100svh - 225px) * 631 / 733)));
+    --orbit-height: calc(170 * var(--art-unit));
+    --portrait-width: min(calc(95cqw - 34.2px), 430px, max(180px, calc((100svh - 255px) * 631 / 733)));
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 24px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
     align-items: start;
     height: auto;
     padding: 22px 18px 26px;
@@ -912,30 +918,26 @@ a[href], button { cursor: pointer; }
     position: static;
   }
 
-  .hero-logo { width: min(100%, 104px); }
+  .hero-logo {
+    grid-row: 1;
+    width: min(100%, 104px);
+  }
 
   .hero-tagline {
-    justify-self: end;
-    max-width: 25ch;
-    font-size: 15px;
-    text-align: right;
+    grid-row: 3;
+    max-width: 32ch;
   }
 
   .hero-art {
-    grid-column: 1 / -1;
+    grid-row: 2;
     justify-self: center;
   }
 
   .hero-cta {
-    grid-column: 1 / -1;
-    width: fit-content;
-    max-width: 100%;
-    min-height: 48px;
-    height: auto;
-    padding: 10px 15px;
-    border-width: 3px;
+    grid-row: 4;
+    width: min(100%, 352px);
+    height: 56px;
     border-radius: 16px;
-    font-size: 17px;
   }
 
   .about {
@@ -1200,8 +1202,13 @@ a[href], button { cursor: pointer; }
 
 @media (max-width: 1024px) and (orientation: landscape) and (max-height: 520px) {
   .hero {
-    --portrait-width: min(calc(95cqw - 34.2px), calc(58svh * 631 / 733));
+    --portrait-width: min(44cqw, calc(88svh * 631 / 733), 430px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     padding-block: 14px;
   }
+
+  .hero-art { grid-area: 1 / 2 / span 3; align-self: end; }
+  .hero-tagline { grid-area: 2 / 1; align-self: end; }
+  .hero-cta { grid-area: 3 / 1; align-self: end; }
 }
