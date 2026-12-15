@@ -1,15 +1,11 @@
 const hero = document.querySelector('.hero');
 const ring = hero.querySelector('.hero-ring');
 const pixelLayer = hero.querySelector('.hero-pixels');
-const portrait = hero.querySelector('.hero-portrait');
-const protectedElements = [...hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta')];
+const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
+  hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const activePixels = new Map();
-
 let inView = false;
-let running = false;
-let nextPixel;
 
 function buildRing() {
   const radius = 250;
@@ -38,69 +34,12 @@ function buildRing() {
   ring.append(slices);
 }
 
-function showPixel() {
-  const bounds = hero.getBoundingClientRect();
-  const pixelEdge = Number(getComputedStyle(hero).getPropertyValue('--pixel-edge'));
-  const size = portrait.getBoundingClientRect().width * pixelEdge / Number(portrait.getAttribute('width'));
-  const gap = size * 0.4;
-  const blocked = [...protectedElements, ...activePixels.keys()]
-    .map(element => element.getBoundingClientRect());
-
-  for (let attempt = 0; attempt < 20; attempt++) {
-    const x = gap + Math.random() * (bounds.width - size - 2 * gap);
-    const y = gap + Math.random() * (bounds.height - size - 2 * gap);
-    const left = bounds.left + x;
-    const top = bounds.top + y;
-    const overlaps = blocked.some(rect =>
-      left + size + gap > rect.left && left - gap < rect.right &&
-      top + size + gap > rect.top && top - gap < rect.bottom
-    );
-
-    if (overlaps) continue;
-
-    const pixel = document.createElement('span');
-    pixel.className = 'hero-pixel';
-    pixel.style.setProperty('--x', `${x / bounds.width * 100}%`);
-    pixel.style.setProperty('--y', `${y / bounds.height * 100}%`);
-    pixelLayer.append(pixel);
-
-    const expiry = window.setTimeout(() => {
-      activePixels.delete(pixel);
-      pixel.remove();
-    }, 1000 + Math.random() * 2550);
-    activePixels.set(pixel, expiry);
-    return;
-  }
-}
-
-function schedulePixel() {
-  nextPixel = window.setTimeout(() => {
-    showPixel();
-    schedulePixel();
-  }, 260 + Math.random() * 340);
-}
-
 function updateMotion() {
   const enabled = !reducedMotion.matches;
   const shouldRun = enabled && inView && !document.hidden;
   hero.classList.toggle('has-motion', enabled);
-  if (running === shouldRun) return;
-
-  running = shouldRun;
-  hero.classList.toggle('is-animating', running);
-
-  if (running) {
-    for (let index = 0; index < 6; index++) showPixel();
-    schedulePixel();
-    return;
-  }
-
-  window.clearTimeout(nextPixel);
-  for (const [pixel, expiry] of activePixels) {
-    window.clearTimeout(expiry);
-    pixel.remove();
-  }
-  activePixels.clear();
+  hero.classList.toggle('is-animating', shouldRun);
+  heroPixels.setRunning(shouldRun);
 }
 
 buildRing();

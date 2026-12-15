@@ -110,7 +110,7 @@ a[href], button { cursor: pointer; }
   transform: translateZ(0);
 }
 
-.hero-orbit-still, .hero-pixels-still, .hero-pixels {
+.hero-orbit-still, .hero-pixels-still, .hero-pixels, .join-live-pixels {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -164,12 +164,15 @@ a[href], button { cursor: pointer; }
 
 .hero-pixels { z-index: 1; }
 
-.hero-pixel {
+.hero-pixel, .join-pixel {
   position: absolute;
   left: var(--x);
   top: var(--y);
   width: var(--pixel-size);
   height: var(--pixel-size);
+}
+
+.hero-pixel {
   background: url("assets/hero-pixel.png") center / 100% 100% no-repeat;
 }
 
@@ -607,7 +610,16 @@ a[href], button { cursor: pointer; }
   --title-height: 17;
 }
 
-.join { height: calc(787 * var(--u)); }
+.join {
+  --pixel-size: clamp(16px, calc(36 * var(--u)), 42px);
+  height: calc(787 * var(--u));
+}
+
+.join-pixel { background: var(--black); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .join.has-pixel-motion .pixels { visibility: hidden; }
+}
 
 .join h2 {
   position: absolute;
