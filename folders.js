@@ -1,3 +1,5 @@
+const portraitLayout = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
+
 function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -42,7 +44,7 @@ function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
 
   function update(time) {
     frame = 0;
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || portraitLayout.matches) return;
     if (needsMeasurement) {
       targetProgress = readProgress();
       needsMeasurement = false;
@@ -69,7 +71,7 @@ function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
   }
 
   function syncMotion() {
-    const animated = !reducedMotion.matches;
+    const animated = !reducedMotion.matches && !portraitLayout.matches;
     section.classList.toggle(motionClass, animated);
     currentProgress = undefined;
     lastTime = 0;
@@ -84,6 +86,7 @@ function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
   reducedMotion.addEventListener('change', syncMotion);
+  portraitLayout.addEventListener('change', syncMotion);
   syncMotion();
 }
 
@@ -101,3 +104,39 @@ bindScrollPanels(footerSequence, footerStage, footerCards, 'has-scroll-cards', p
     card.toggleAttribute('data-current', index === active);
   });
 });
+
+const benefitToggles = [];
+for (const tab of benefitsStage.querySelectorAll('.tab')) {
+  const copy = tab.querySelector('.tab-copy');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'mobile-tab-toggle';
+  toggle.innerHTML = '<span class="mobile-tab-title"></span>';
+  toggle.firstElementChild.textContent = copy.querySelector('h2').textContent;
+  toggle.setAttribute('aria-label', toggle.firstElementChild.textContent);
+  toggle.setAttribute('aria-controls', copy.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    for (const other of benefitToggles) other.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-expanded', String(!expanded));
+  });
+  benefitToggles.push(toggle);
+  copy.before(toggle);
+}
+
+for (const [index, card] of footerCards.entries()) {
+  const button = document.createElement('button');
+  const answer = card.querySelector('.promise-answer');
+  answer.id = `promise-answer-${index + 1}`;
+  button.type = 'button';
+  button.className = 'mobile-promise-toggle';
+  button.setAttribute('aria-label', card.querySelector('.promise-question p').innerText.replace(/\s+/g, ' '));
+  button.setAttribute('aria-controls', answer.id);
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', () => {
+    const flipped = card.toggleAttribute('data-flipped');
+    button.setAttribute('aria-expanded', String(flipped));
+  });
+  card.append(button);
+}

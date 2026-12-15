@@ -2,8 +2,18 @@ const form = document.querySelector('.join-form');
 const submit = form.querySelector('button[type="submit"]');
 const nameInput = form.elements.namedItem('name');
 const emailInput = form.elements.namedItem('email');
-const submitLabel = submit.textContent;
+const desktopSubmitLabel = submit.textContent;
+const mobileFormLayout = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
 let labelTimer;
+
+function resetSubmitLabel() {
+  submit.textContent = mobileFormLayout.matches ? 'Отправить заявку' : desktopSubmitLabel;
+}
+
+resetSubmitLabel();
+mobileFormLayout.addEventListener('change', () => {
+  if (!labelTimer) resetSubmitLabel();
+});
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -19,7 +29,8 @@ form.addEventListener('submit', async event => {
   data.set('email', email);
 
   clearTimeout(labelTimer);
-  submit.textContent = submitLabel;
+  labelTimer = undefined;
+  resetSubmitLabel();
   submit.disabled = true;
   const controller = new AbortController();
   const requestTimer = setTimeout(() => controller.abort(), 20000);
@@ -40,7 +51,10 @@ form.addEventListener('submit', async event => {
 
     if (nameInput.value.trim() === name && emailInput.value.trim() === email) form.reset();
     submit.textContent = 'Заявка отправлена';
-    labelTimer = setTimeout(() => { submit.textContent = submitLabel; }, 3000);
+    labelTimer = setTimeout(() => {
+      labelTimer = undefined;
+      resetSubmitLabel();
+    }, 3000);
   } catch {
     // Keep the entered values so the user can retry.
   } finally {

@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 600px) and (orientation: portrait)">
   <script src="pixels.js" defer></script>
   <script src="hero.js?v=2" defer></script>
   <script src="assets/phone-screen.js" defer></script>
   <script src="phone.js?v=4" defer></script>
-  <script src="folders.js?v=2" defer></script>
+  <script src="folders.js?v=3" defer></script>
   <script src="windows.js" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <main class="landing">
@@ -52,6 +53,7 @@
       <div class="about-content">
         <h2 id="about-title">Что такое start?</h2>
         <p class="about-copy">start – это платформа, которая поможет совершить удачную сделку, не потратив ни секунды времени на долгий самостоятельный отбор</p>
+        <p class="about-copy about-copy-mobile" hidden>start – это платформа, которая поможет вам совершить удачную сделку, не потратив ни секунды времени на самостоятельный отбор.</p>
       </div>
     </section>
 
@@ -61,7 +63,7 @@
           <li class="tab tab-time">
             <div class="tab-spine" aria-hidden="true">Экономия времени</div>
             <img class="tab-folder" src="assets/folder-time.svg" alt="" width="431" height="781">
-            <div class="sr-only">
+            <div class="sr-only tab-copy" id="benefit-time">
               <h2>Экономия времени</h2>
               <p>Забудьте о бесконечном поиске, просмотре вакансий и десятках анкет. Мы берём подбор на себя, чтобы вы могли сосредоточиться на том, что действительно важно.</p>
               <p>Вместо самостоятельного поиска подходящих предложений достаточно заполнить анкету и рассказать о своих потребностях. Алгоритм отберёт наиболее подходящие варианты.</p>
@@ -71,7 +73,7 @@
           <li class="tab tab-match">
             <div class="tab-spine" aria-hidden="true">Точный подбор</div>
             <img class="tab-folder" src="assets/folder-match.svg" alt="" width="429" height="781">
-            <div class="sr-only">
+            <div class="sr-only tab-copy" id="benefit-match">
               <h2>Точный подбор</h2>
               <p>Не случайные совпадения, а осознанный выбор. Мы учитываем навыки, интересы и потребности обеих сторон, чтобы находить подходящих специалистов и работодателей.</p>
               <p>Мы стремимся выйти за рамки привычного поиска по ключевым словам. В основе подбора лежат ваши цели, профессиональные интересы, требования и ожидания от совместной работы.</p>
@@ -81,7 +83,7 @@
           <li class="tab tab-opportunities">
             <div class="tab-spine" aria-hidden="true">Новые возможности</div>
             <img class="tab-folder" src="assets/folder-opportunities.svg" alt="" width="423" height="781">
-            <div class="sr-only">
+            <div class="sr-only tab-copy" id="benefit-opportunities">
               <h2>Новые возможности</h2>
               <p>Отсутствие опыта не должно становиться препятствием для начала карьеры. Каждый специалист когда-то делает свой первый шаг, и мы помогаем сделать его увереннее.</p>
               <p>Начинающие специалисты получают возможность проявить себя, поработать над реальными задачами, пополнить портфолио и приобрести профессиональный опыт.</p>
