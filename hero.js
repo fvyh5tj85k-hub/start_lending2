@@ -1,12 +1,8 @@
 const hero = document.querySelector('.hero');
 const ring = hero.querySelector('.hero-ring');
 const pixelLayer = hero.querySelector('.hero-pixels');
-const compactHero = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)');
 const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
-  hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'), {
-    seed: () => compactHero.matches ? 4 : 6,
-    limit: () => compactHero.matches ? 7 : Infinity,
-  });
+  hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let visibilityEntry;
@@ -14,7 +10,7 @@ let visibilityEntry;
 function buildRing() {
   const radius = 250;
   const repeats = 7;
-  const columns = compactHero.matches ? 9 : 15;
+  const columns = compactPixelLayout.matches ? 9 : 15;
   const totalColumns = repeats * columns;
   const columnWidth = 2 * Math.PI * radius / totalColumns;
   const slices = document.createDocumentFragment();
@@ -41,11 +37,11 @@ function buildRing() {
 function updateMotion() {
   const enabled = !reducedMotion.matches;
   const inView = Boolean(visibilityEntry?.isIntersecting) &&
-    (!compactHero.matches || visibilityEntry.intersectionRatio >= .5);
+    (!compactPixelLayout.matches || visibilityEntry.intersectionRatio >= .5);
   const shouldRun = enabled && inView && !document.hidden;
   hero.classList.toggle('has-motion', enabled);
   hero.classList.toggle('is-animating', shouldRun);
-  heroPixels.setRunning(shouldRun);
+  heroPixels.setRunning(shouldRun && !compactPixelLayout.matches);
 }
 
 buildRing();
@@ -56,7 +52,7 @@ const visibility = new IntersectionObserver(([entry]) => {
 }, { threshold: [0, .5] });
 visibility.observe(hero);
 
-compactHero.addEventListener('change', () => {
+compactPixelLayout.addEventListener('change', () => {
   buildRing();
   updateMotion();
 });
