@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <link rel="stylesheet" href="mobile.css?v=7" media="(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)">
   <script src="pixels.js?v=2" defer></script>
   <script src="hero.js?v=3" defer></script>
@@ -14,7 +14,7 @@
   <script src="folders.js?v=4" defer></script>
   <script src="mobile-interactions.js?v=4" defer></script>
   <script src="windows.js" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <main class="landing">
@@ -273,5 +273,17 @@
       </div>
     </footer>
   </main>
+  <aside class="data-notice" aria-label="Уведомление о данных" hidden>
+    <button class="data-notice-close" type="button" aria-label="Закрыть уведомление">
+      <span aria-hidden="true">×</span>
+    </button>
+    <p>
+      Мы собираем данные пользователя
+      <button class="data-notice-toggle" type="button" aria-expanded="false" aria-controls="data-notice-details">Зачем?</button>
+    </p>
+    <p id="data-notice-details" hidden>
+      При отправке заявки мы получаем указанное вами имя и электронную почту, чтобы связаться с вами по заявке.
+    </p>
+  </aside>
 </body>
 </html>

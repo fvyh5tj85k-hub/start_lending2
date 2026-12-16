@@ -45,6 +45,48 @@ img { display: block; max-width: 100%; height: auto; }
 
 input, button { font: inherit; }
 
+.data-notice {
+  position: fixed;
+  z-index: 100;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 14px 52px 14px clamp(14px, 3.5vw, 48px);
+  border-radius: 12px;
+  background: #fff;
+  color: #141414;
+  box-shadow: 0 4px 24px #0005;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.35;
+}
+
+.data-notice button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.data-notice-toggle {
+  padding: 6px 4px;
+  margin-left: 4px;
+  color: #965132;
+}
+
+.data-notice-close {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  font: 28px/1 Arial, sans-serif;
+}
+
+#data-notice-details { margin-top: 6px; }
+
 .mobile-tab-preview { display: none; }
 
 @media (any-pointer: coarse) {
