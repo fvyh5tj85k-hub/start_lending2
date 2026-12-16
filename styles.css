@@ -161,7 +161,7 @@ a[href], button { cursor: pointer; }
   bottom: calc(var(--cta-bottom) + var(--cta-height) + 35 * var(--u));
   left: calc(var(--frame-inset) + 46 * var(--u));
   font-size: 20px;
-  line-height: 1.25;
+  line-height: normal;
 }
 
 .hero-art {
@@ -264,7 +264,7 @@ a[href], button { cursor: pointer; }
   color: var(--black);
   padding: 0 12px;
   font-size: 30px;
-  line-height: 1.1;
+  line-height: normal;
   text-align: center;
 }
 
@@ -335,20 +335,22 @@ a[href], button { cursor: pointer; }
 .about-content {
   position: absolute;
   left: calc(var(--frame-inset) + 615 * var(--u));
-  right: calc(var(--frame-inset) + 35 * var(--u));
+  right: calc(var(--frame-inset) + 27 * var(--u));
   bottom: calc(53 * var(--u));
 }
 
 .about-content h2 {
   margin-bottom: calc(26 * var(--u));
-  font-size: calc(95 * var(--u));
-  font-weight: 900;
-  line-height: 1;
+  width: fit-content;
+  font-size: min(calc(100 * var(--u)), 100px);
+  font-weight: 700;
+  line-height: .85;
+  text-align: center;
 }
 
 .about-copy {
   font-size: 30px;
-  line-height: 1.25;
+  line-height: normal;
 }
 
 @media (700px <= width <= 1024px) {
@@ -435,7 +437,7 @@ a[href], button { cursor: pointer; }
   padding: 12px 16px 0;
   text-align: center;
   font-size: 20px;
-  line-height: 1.2;
+  line-height: normal;
 }
 
 @media (width > 1024px) {
@@ -591,13 +593,13 @@ a[href], button { cursor: pointer; }
   color: var(--black);
   font-size: max(11px, calc(13 * var(--u)));
   font-weight: 400;
-  line-height: 1.25;
+  line-height: normal;
 }
 
 .window-copy h3 {
   font-size: calc(30 * var(--u));
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
 .window-copy p { margin-top: calc(16 * var(--u)); }
@@ -606,6 +608,8 @@ a[href], button { cursor: pointer; }
   margin-block: calc(14 * var(--u)) calc(20 * var(--u));
   font-size: calc(16 * var(--u));
   font-weight: 500;
+  line-height: 1.259;
+  letter-spacing: -.01em;
 }
 
 .window-picture {
@@ -738,7 +742,7 @@ a[href], button { cursor: pointer; }
   right: var(--frame-inset);
   text-align: center;
   font-size: calc(100 * var(--u));
-  font-weight: 700;
+  font-weight: 500;
   line-height: .85;
 }
 
@@ -801,8 +805,8 @@ a[href], button { cursor: pointer; }
   background-color: var(--yellow);
   color: var(--black);
   caret-color: var(--black);
-  font-size: 30px;
-  font-weight: 700;
+  font-size: max(16px, calc(30 * var(--u)));
+  font-weight: 500;
 }
 
 .join-field input::placeholder { color: #554927; opacity: 1; }
@@ -823,8 +827,8 @@ a[href], button { cursor: pointer; }
   background: var(--black);
   color: var(--yellow);
   padding: calc(5 * var(--u)) calc(15 * var(--u)) 0 0;
-  font-size: 30px;
-  line-height: 1.15;
+  font-size: max(16px, calc(30 * var(--u)));
+  line-height: 1.1;
 }
 
 .join-submit:hover { background: #282407; }
@@ -832,8 +836,8 @@ a[href], button { cursor: pointer; }
 
 .join-note {
   margin-top: clamp(16px, calc(30 * var(--u)), 30px);
-  font-size: 16px;
-  line-height: 1.25;
+  font-size: max(12px, calc(16 * var(--u)));
+  line-height: normal;
 }
 
 .join-consent {
@@ -903,7 +907,8 @@ a[href], button { cursor: pointer; }
   height: calc(290 * var(--u));
   perspective: 900px;
   font-size: calc(30 * var(--u));
-  line-height: 1.25;
+  line-height: 1.259;
+  letter-spacing: -.01em;
 }
 
 .promise-card {
@@ -936,9 +941,12 @@ a[href], button { cursor: pointer; }
   gap: .55em;
   padding: .8em .6em .8em 1.65em;
   list-style: decimal;
+  font-weight: 400;
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+.promise-work .promise-answer li:first-child { font-weight: 500; }
 
 .has-scroll-cards .promise-card {
   transform: rotateX(calc(4deg * var(--card-tilt))) rotateY(var(--card-angle));
@@ -1053,7 +1061,7 @@ a[href], button { cursor: pointer; }
   color: var(--black);
   border-radius: calc(20 * var(--u));
   font-size: calc(30 * var(--u));
-  line-height: 1;
+  line-height: normal;
 }
 
 .arrow {
@@ -1091,8 +1099,7 @@ a[href], button { cursor: pointer; }
 
 .credits p {
   font-size: calc(50 * var(--u));
-  font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   text-align: right;
 }
 
@@ -1101,7 +1108,6 @@ a[href], button { cursor: pointer; }
     position: relative;
     top: calc(3 * var(--u));
     right: var(--u);
-    letter-spacing: calc(.2 * var(--u));
   }
 }
 
@@ -1122,8 +1128,6 @@ a[href], button { cursor: pointer; }
 
 @media (width > 1024px) and (height < 570px) {
   .about-copy { font-size: clamp(18px, 4.7dvh, 30px); }
-  .join-field input, .join-submit { font-size: clamp(18px, 4.8dvh, 30px); }
-  .join-note { font-size: clamp(12px, 2.8dvh, 16px); }
 }
 
 @media (max-width: 1024px) {

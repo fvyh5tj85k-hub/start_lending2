@@ -41,7 +41,7 @@ html { scroll-snap-type: y mandatory; }
   grid-area: 1 / 1;
   align-self: center;
   max-width: min(80%, calc(295 * var(--m)));
-  font-size: clamp(14px, calc(16 * var(--m)), 20px);
+  font-size: clamp(14px, calc(15 * var(--m)), 19px);
   text-align: center;
 }
 
@@ -91,7 +91,8 @@ html { scroll-snap-type: y mandatory; }
 .about-content h2 {
   grid-row: 1;
   margin: 0;
-  font-size: clamp(29px, calc(39 * var(--m)), 49px);
+  font-size: clamp(29px, calc(40 * var(--m)), 50px);
+  line-height: 2.125;
 }
 
 .about-phone {
@@ -105,7 +106,7 @@ html { scroll-snap-type: y mandatory; }
 .about-copy-mobile {
   display: block;
   grid-row: 3;
-  font-size: clamp(14px, calc(16 * var(--m)), 20px);
+  font-size: clamp(14px, calc(15 * var(--m)), 19px);
 }
 
 .benefits {
@@ -212,7 +213,8 @@ html { scroll-snap-type: y mandatory; }
   display: grid;
   place-items: center;
   font-size: clamp(14px, calc(20 * var(--m)), 24px);
-  line-height: 1;
+  line-height: 1.259;
+  letter-spacing: -.01em;
   white-space: nowrap;
 }
 
@@ -291,9 +293,9 @@ html { scroll-snap-type: y mandatory; }
   margin: 0;
   padding: 6px calc(10 * var(--m)) calc(12 * var(--m));
   clip-path: inset(0 0 calc((1 - var(--mobile-open, 0)) * 100%) 0);
-  font-size: clamp(11px, calc(11 * var(--m)), 14px);
+  font-size: clamp(10px, calc(10 * var(--m)), 13px);
   font-weight: 400;
-  line-height: 1.24;
+  line-height: normal;
 }
 
 .archive-motion .tab-copy h2 {
@@ -308,8 +310,8 @@ html { scroll-snap-type: y mandatory; }
 .archive-motion .tab-copy p + p { margin-top: .6em; }
 
 .folders-caption {
-  padding: calc(36 * var(--m)) 12px 0;
-  font-size: clamp(14px, calc(16 * var(--m)), 20px);
+  padding: calc(36 * var(--m)) 10px 0;
+  font-size: clamp(14px, calc(15 * var(--m)), 19px);
 }
 
 .steps {
@@ -383,8 +385,7 @@ html { scroll-snap-type: y mandatory; }
   position: relative;
   inset: auto;
   padding: calc(var(--copy-top) * var(--u)) calc(8 * var(--u)) 0;
-  font-size: clamp(10px, calc(10.5 * var(--u)), 14px);
-  line-height: 1.23;
+  font-size: clamp(10px, calc(10 * var(--u)), 13px);
 }
 
 .window-copy h3 { font-size: clamp(19px, calc(25 * var(--u)), 31px); }
@@ -400,7 +401,10 @@ html { scroll-snap-type: y mandatory; }
   padding: calc(112 * var(--m)) calc(21 * var(--m)) calc(122 * var(--m));
 }
 
-.join h2 { font-size: clamp(29px, calc(40 * var(--m)), 49px); }
+.join h2 {
+  font-size: clamp(29px, calc(40 * var(--m)), 49px);
+  line-height: 1;
+}
 
 .join-form {
   margin-top: calc(98 * var(--m));
@@ -620,7 +624,7 @@ html { scroll-snap-type: y mandatory; }
   }
 
   .about-content { display: block; }
-  .about-content h2 { margin-bottom: 12px; }
+  .about-content h2 { margin: 0 auto 12px; line-height: 1.1; }
   .about-phone { grid-row: auto; width: min(100%, calc((var(--screen-height) - 24px) * 550 / 756)); }
   .join-form { margin-top: 0; }
 }
