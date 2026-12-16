@@ -87,6 +87,14 @@ input, button { font: inherit; }
 
 #data-notice-details { margin-top: 6px; }
 
+@media (max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse) {
+  .data-notice-toggle {
+    display: block;
+    margin-left: 0;
+    padding-inline: 0;
+  }
+}
+
 .mobile-tab-preview { display: none; }
 
 @media (any-pointer: coarse) {

@@ -71,17 +71,13 @@ const dataNotice = document.querySelector('.data-notice');
 const noticeToggle = dataNotice.querySelector('.data-notice-toggle');
 const noticeDetails = document.getElementById('data-notice-details');
 
-function dismissDataNotice() {
-  dataNotice.hidden = true;
-  clearTimeout(dataNoticeTimer);
-}
-
 noticeToggle.addEventListener('click', () => {
   const expanded = noticeDetails.hidden;
   noticeDetails.hidden = !expanded;
   noticeToggle.setAttribute('aria-expanded', String(expanded));
 });
 
-dataNotice.querySelector('.data-notice-close').addEventListener('click', dismissDataNotice);
+dataNotice.querySelector('.data-notice-close').addEventListener('click', () => {
+  dataNotice.hidden = true;
+});
 dataNotice.hidden = false;
-const dataNoticeTimer = setTimeout(dismissDataNotice, 10000);
