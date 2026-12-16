@@ -32,43 +32,29 @@
     });
   }
 
-  function animateArchive(gsap, ScrollTrigger) {
-    const stage = document.querySelector('.benefits .tabs');
-    const tabs = [...stage.querySelectorAll('.tab')].reverse();
+  function animateSequence(gsap, ScrollTrigger, { stage, panels, id, progressProperty, prepare }) {
     let animationContext;
     let pinned;
     let disposed = false;
-    stage.classList.add('archive-motion');
 
     function measure() {
       if (disposed) return;
-      for (const tab of tabs) {
-        const style = getComputedStyle(tab);
-        const unit = tab.clientWidth / 400;
-        const baseHeight = Number(style.getPropertyValue('--panel-height')) * unit;
-        const contentHeight = tab.querySelector('.tab-copy').offsetHeight;
-        const railHeight = tab.querySelector('.mobile-tab-preview').offsetHeight;
-        const laneHeight = Math.ceil(Math.max(baseHeight, contentHeight + railHeight + 12));
-        const openTop = Math.min(Number(style.getPropertyValue('--open-top')) * unit,
-          laneHeight - contentHeight - railHeight);
-        tab.style.setProperty('--mobile-lane-height', `${laneHeight}px`);
-        tab.style.setProperty('--mobile-open-top', `${openTop}px`);
-      }
+      prepare?.();
 
       const fits = stage.offsetHeight <= window.innerHeight;
       if (pinned !== fits) {
         animationContext?.revert();
         pinned = fits;
         animationContext = gsap.context(() => {
-          function playFolder(timeline, tab, start) {
-            timeline.to(tab, { '--mobile-open': 1, duration: .20, ease: 'power2.inOut' }, start);
-            timeline.to(tab, { '--mobile-open': 0, duration: .20, ease: 'power2.inOut' }, start + .75);
+          function playPanel(timeline, panel, start) {
+            timeline.to(panel, { [progressProperty]: 1, duration: .20, ease: 'power2.inOut' }, start);
+            timeline.to(panel, { [progressProperty]: 0, duration: .20, ease: 'power2.inOut' }, start + .75);
           }
 
           if (pinned) {
             const timeline = gsap.timeline({
               scrollTrigger: {
-                id: 'mobile-archive',
+                id,
                 trigger: stage,
                 pin: true,
                 start: 'top top',
@@ -76,18 +62,18 @@
                 scrub: .14,
               },
             });
-            tabs.forEach((tab, index) => playFolder(timeline, tab, index));
+            panels.forEach((panel, index) => playPanel(timeline, panel, index));
           } else {
             // A short viewport reads each row in the document flow.
-            tabs.forEach((tab, index) => playFolder(gsap.timeline({
+            panels.forEach((panel, index) => playPanel(gsap.timeline({
               scrollTrigger: {
-                id: `mobile-archive-${index + 1}`,
-                trigger: tab,
+                id: `${id}-${index + 1}`,
+                trigger: panel,
                 start: 'top 46%',
                 end: 'bottom 46%',
                 scrub: true,
               },
-            }), tab, 0));
+            }), panel, 0));
           }
         }, stage);
       }
@@ -101,11 +87,52 @@
       disposed = true;
       window.removeEventListener('resize', measure);
       animationContext?.revert();
+    };
+  }
+
+  function animateArchive(gsap, ScrollTrigger) {
+    const stage = document.querySelector('.benefits .tabs');
+    const tabs = [...stage.querySelectorAll('.tab')].reverse();
+    stage.classList.add('archive-motion');
+
+    function sizeRows() {
+      for (const tab of tabs) {
+        const style = getComputedStyle(tab);
+        const unit = tab.clientWidth / 400;
+        const baseHeight = Number(style.getPropertyValue('--panel-height')) * unit;
+        const contentHeight = tab.querySelector('.tab-copy').offsetHeight;
+        const railHeight = tab.querySelector('.mobile-tab-preview').offsetHeight;
+        const laneHeight = Math.ceil(Math.max(baseHeight, contentHeight + railHeight + 12));
+        const openTop = Math.min(Number(style.getPropertyValue('--open-top')) * unit,
+          laneHeight - contentHeight - railHeight);
+        tab.style.setProperty('--mobile-lane-height', `${laneHeight}px`);
+        tab.style.setProperty('--mobile-open-top', `${openTop}px`);
+      }
+    }
+
+    const dispose = animateSequence(gsap, ScrollTrigger, {
+      stage, panels: tabs, id: 'mobile-archive', progressProperty: '--mobile-open', prepare: sizeRows,
+    });
+    return () => {
+      dispose();
       stage.classList.remove('archive-motion');
       for (const tab of tabs) {
         tab.style.removeProperty('--mobile-lane-height');
         tab.style.removeProperty('--mobile-open-top');
       }
+    };
+  }
+
+  function animateCards(gsap, ScrollTrigger) {
+    const stage = document.querySelector('.footer-cards');
+    const cards = [...stage.querySelectorAll('.promise')];
+    stage.classList.add('mobile-card-motion');
+    const dispose = animateSequence(gsap, ScrollTrigger, {
+      stage, panels: cards, id: 'mobile-cards', progressProperty: '--open',
+    });
+    return () => {
+      dispose();
+      stage.classList.remove('mobile-card-motion');
     };
   }
 
@@ -118,16 +145,11 @@
 
     media.add(animatedMobile, () => {
       const disposeArchive = animateArchive(gsap, ScrollTrigger);
-
-      for (const answer of document.querySelectorAll('.promise-answer')) {
-        gsap.fromTo(answer, { rotateX: -14, transformOrigin: 'top center' }, {
-          rotateX: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: answer, start: 'top bottom', end: 'top 80%', scrub: .16 },
-        });
-      }
-
-      return disposeArchive;
+      const disposeCards = animateCards(gsap, ScrollTrigger);
+      return () => {
+        disposeCards();
+        disposeArchive();
+      };
     });
   }
 

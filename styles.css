@@ -813,6 +813,8 @@ a[href], button { cursor: pointer; }
   top: 0;
 }
 
+.footer-cards { display: contents; }
+
 .footer-banner {
   position: absolute;
   top: calc(var(--stage-offset) + 57 * var(--u));
