@@ -10,6 +10,8 @@
   const restRoll = -14.5 * radians;
   const maxPitch = 30 * radians;
   const maxYaw = 65 * radians;
+  const entryDuration = 1100;
+  const entryThreshold = .15;
 
   screenImage.src = startPhoneScreen;
 
@@ -303,6 +305,8 @@
   let targetPitch = 0;
   let targetYaw = 0;
   let visible = false;
+  let entryVisible = false;
+  let entryElapsed = null;
   let touchUsed = false;
   let gesture;
   let phase = 0;
@@ -350,10 +354,16 @@
       return;
     }
 
-    pitch += (targetPitch - pitch) * smoothing;
-    yaw += (targetYaw - yaw) * smoothing;
+    const entering = entryElapsed !== null && entryElapsed < entryDuration;
+    let turn = 0;
+    if (entering) {
+      entryElapsed = Math.min(entryElapsed + dt, entryDuration);
+      turn = Math.sin(Math.PI * entryElapsed / entryDuration) ** 2;
+    }
+    pitch += (targetPitch - turn * 6 * radians - pitch) * smoothing;
+    yaw += (targetYaw + turn * 16 * radians - yaw) * smoothing;
 
-    if (Math.abs(targetPitch - pitch) + Math.abs(targetYaw - yaw) < .001) {
+    if (!entering && Math.abs(targetPitch - pitch) + Math.abs(targetYaw - yaw) < .001) {
       pitch = targetPitch;
       yaw = targetYaw;
       lastTime = 0;
@@ -367,6 +377,12 @@
     if (canRender() && !frame) frame = requestAnimationFrame(tick);
   }
 
+  function startEntryTurn() {
+    if (!draw || !entryVisible || entryElapsed !== null || touchMode() || reducedMotion.matches) return;
+    entryElapsed = 0;
+    wake();
+  }
+
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
@@ -377,6 +393,7 @@
     targetPitch = 0;
     targetYaw = 0;
     if (reducedMotion.matches) {
+      entryElapsed = Infinity;
       stop();
       pitch = 0;
       yaw = 0;
@@ -388,6 +405,7 @@
 
   section.addEventListener('pointermove', event => {
     if (!draw || reducedMotion.matches || event.pointerType === 'touch' || touchMode()) return;
+    if (visible) entryElapsed = Infinity;
     const phoneRect = phone.getBoundingClientRect();
 
     targetPitch = clamp(2 * (event.clientY - phoneRect.top) / phoneRect.height - 1) * maxPitch;
@@ -471,6 +489,7 @@
       resize();
       phone.classList.add('is-rendered');
       if (touchMode() && !reducedMotion.matches) wake();
+      startEntryTurn();
     } catch (error) {
       console.warn('Не удалось отрисовать 3D-телефон.', error);
     }
@@ -500,8 +519,10 @@
 
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    entryVisible = visible && entry.intersectionRatio >= entryThreshold;
     if (!visible) {
       stop();
+      entryElapsed = null;
       gesture = undefined;
       momentum = 0;
       tapAge = Infinity;
@@ -518,7 +539,8 @@
     } else {
       wake();
     }
-  });
+    startEntryTurn();
+  }, { threshold: [0, entryThreshold] });
   visibility.observe(phone);
 
   document.addEventListener('visibilitychange', () => {
