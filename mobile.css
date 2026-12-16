@@ -13,15 +13,19 @@ html { scroll-snap-type: y mandatory; }
 
 .hero {
   --m: min(var(--mobile-unit), max(.53px, calc(var(--screen-height) / 852)));
-  --portrait-width: calc(445 * var(--m));
+  --cta-height: max(44px, calc(57 * var(--m)));
+  --cta-gap: calc(20 * var(--m));
+  --hero-bottom: calc(74 * var(--m));
+  --portrait-width: min(calc(445 * var(--m)), calc((var(--screen-height) - var(--hero-bottom) - var(--cta-height) - var(--cta-gap) - 72px) * 631 / 733));
   --orbit-height: calc(177 * var(--art-unit));
   --pixel-size: clamp(14px, calc(26 * var(--m)), 30px);
   gap: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   justify-items: center;
-  align-content: center;
-  padding: calc(64 * var(--m)) 0 calc(74 * var(--m));
+  align-content: stretch;
+  height: var(--screen-height);
+  padding: 0 0 var(--hero-bottom);
   min-height: var(--screen-height);
   overflow: clip;
 }
@@ -35,8 +39,8 @@ html { scroll-snap-type: y mandatory; }
 
 .hero-tagline {
   grid-area: 1 / 1;
+  align-self: center;
   max-width: min(80%, calc(295 * var(--m)));
-  margin-bottom: calc(25 * var(--m));
   font-size: clamp(14px, calc(16 * var(--m)), 20px);
   text-align: center;
 }
@@ -66,8 +70,8 @@ html { scroll-snap-type: y mandatory; }
 .hero-cta {
   grid-area: 3 / 1;
   width: calc(226 * var(--m));
-  height: max(44px, calc(57 * var(--m)));
-  margin-top: calc(20 * var(--m));
+  height: var(--cta-height);
+  margin-top: var(--cta-gap);
   font-size: clamp(17px, calc(20 * var(--m)), 25px);
   border-radius: calc(16 * var(--m));
 }
@@ -546,7 +550,7 @@ html { scroll-snap-type: y mandatory; }
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   width: calc(330 * var(--m));
-  min-height: calc(100dvh - var(--footer-brand-height));
+  min-height: calc(var(--screen-height) - var(--footer-brand-height));
   gap: calc(36.5 * var(--m));
   margin-top: 0;
 }
@@ -601,6 +605,7 @@ html { scroll-snap-type: y mandatory; }
     --portrait-width: min(45cqw, calc((var(--screen-height) - 24px) * 631 / 733));
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto auto;
+    align-content: center;
     padding: 12px;
   }
 

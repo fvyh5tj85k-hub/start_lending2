@@ -1,7 +1,7 @@
 const hero = document.querySelector('.hero');
 const ring = hero.querySelector('.hero-ring');
 const pixelLayer = hero.querySelector('.hero-pixels');
-const compactHero = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)');
+const compactHero = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)');
 const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
   hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'), {
     seed: () => compactHero.matches ? 4 : 6,

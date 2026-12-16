@@ -3,7 +3,7 @@ const submit = form.querySelector('button[type="submit"]');
 const nameInput = form.elements.namedItem('name');
 const emailInput = form.elements.namedItem('email');
 const desktopSubmitLabel = submit.textContent;
-const mobileFormLayout = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)');
+const mobileFormLayout = window.matchMedia('(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)');
 let labelTimer;
 
 function resetSubmitLabel() {

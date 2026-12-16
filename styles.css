@@ -92,7 +92,7 @@ input, button { font: inherit; }
 
 #data-notice-details { grid-column: 1 / -1; }
 
-@media (max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse) {
+@media (max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse) {
   .data-notice-toggle {
     display: block;
     margin-left: 0;
@@ -123,7 +123,8 @@ a[href], button { cursor: pointer; }
 
 .landing {
   container-type: inline-size;
-  --screen-height: 100dvh;
+  /* Cover the last viewport row when the browser rounds a section boundary. */
+  --screen-height: calc(100dvh + 1px);
 }
 
 .landing > * {
@@ -1081,7 +1082,7 @@ a[href], button { cursor: pointer; }
   justify-content: space-between;
   align-items: flex-end;
   gap: calc(24 * var(--u));
-  min-height: 100dvh;
+  min-height: var(--screen-height);
   padding-block: 24px calc(39 * var(--u));
   padding-inline: calc(var(--frame-inset) + 54 * var(--u)) calc(var(--frame-inset) + 49 * var(--u));
 }

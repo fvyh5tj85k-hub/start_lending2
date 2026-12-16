@@ -1,4 +1,4 @@
-const mobileExperienceQuery = '(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse)';
+const mobileExperienceQuery = '(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)';
 const portraitLayout = window.matchMedia(mobileExperienceQuery);
 
 function bindScrollPanels(section, stage, panels, motionClass, onProgress) {
