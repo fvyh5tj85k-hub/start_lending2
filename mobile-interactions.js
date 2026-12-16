@@ -32,16 +32,21 @@
     });
   }
 
-  function animateSequence(gsap, ScrollTrigger, { stage, panels, id, progressProperty, prepare }) {
+  function animateSequence(gsap, ScrollTrigger, { stage, panels, id, progressProperty, prepare, refreshPriority = 0 }) {
     let animationContext;
     let pinned;
     let disposed = false;
 
     function measure() {
       if (disposed) return;
+      if (pinned === false) {
+        animationContext.revert();
+        stage.classList.remove('mobile-sequence-rows');
+        pinned = undefined;
+      }
       prepare?.();
 
-      const fits = stage.offsetHeight <= window.innerHeight;
+      const fits = stage.offsetHeight <= window.innerHeight + 1;
       if (pinned !== fits) {
         animationContext?.revert();
         pinned = fits;
@@ -56,6 +61,7 @@
               scrollTrigger: {
                 id,
                 trigger: stage,
+                refreshPriority,
                 pin: true,
                 start: 'top top',
                 end: () => `+=${Math.max(1500, window.innerHeight * 2.2)}`,
@@ -64,19 +70,29 @@
             });
             panels.forEach((panel, index) => playPanel(timeline, panel, index));
           } else {
-            // A short viewport reads each row in the document flow.
-            panels.forEach((panel, index) => playPanel(gsap.timeline({
-              scrollTrigger: {
-                id: `${id}-${index + 1}`,
-                trigger: panel,
-                start: 'top 46%',
-                end: 'bottom 46%',
-                scrub: true,
-              },
-            }), panel, 0));
+            const lastPanelTop = panels.at(-1).getBoundingClientRect().top;
+            const tail = stage.getBoundingClientRect().bottom - lastPanelTop;
+            stage.style.setProperty('--mobile-tail-height', `${tail}px`);
+            stage.classList.add('mobile-sequence-rows');
+            panels.forEach((panel, index) => {
+              const rowFits = panel.offsetHeight <= window.innerHeight;
+              playPanel(gsap.timeline({
+                scrollTrigger: {
+                  id: `${id}-${index + 1}`,
+                  trigger: panel,
+                  refreshPriority: refreshPriority - index / 10,
+                  start: 'top top',
+                  end: rowFits ? () => `+=${Math.max(360, window.innerHeight * .65)}` : 'bottom bottom',
+                  pin: rowFits,
+                  pinSpacing: rowFits,
+                  scrub: true,
+                },
+              }), panel, 0);
+            });
           }
         }, stage);
       }
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     }
 
@@ -87,6 +103,8 @@
       disposed = true;
       window.removeEventListener('resize', measure);
       animationContext?.revert();
+      stage.classList.remove('mobile-sequence-rows');
+      stage.style.removeProperty('--mobile-tail-height');
     };
   }
 
@@ -111,7 +129,8 @@
     }
 
     const dispose = animateSequence(gsap, ScrollTrigger, {
-      stage, panels: tabs, id: 'mobile-archive', progressProperty: '--mobile-open', prepare: sizeRows,
+      stage, panels: tabs, id: 'mobile-archive', progressProperty: '--mobile-open',
+      prepare: sizeRows, refreshPriority: 1,
     });
     return () => {
       dispose();
