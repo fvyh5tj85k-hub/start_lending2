@@ -1,16 +1,5 @@
-html { scroll-snap-type: y mandatory; }
-
 .landing {
   --mobile-unit: min(calc(100cqw / 400), 1.25px);
-}
-
-.landing > section,
-.intro-transition,
-.intro-transition > .about,
-.footer-sequence,
-.socials {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .hero {
