@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
   <link rel="stylesheet" href="mobile.css?v=12" media="(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)">
   <script src="pixels.js?v=2" defer></script>
   <script src="hero.js?v=5" defer></script>
@@ -14,7 +14,8 @@
   <script src="folders.js?v=5" defer></script>
   <script src="mobile-interactions.js?v=4" defer></script>
   <script src="windows.js" defer></script>
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
+  <script type="module" src="analytics.js?v=1"></script>
 </head>
 <body>
   <main class="landing">
@@ -172,15 +173,15 @@
       <div class="pixels pixels-top" aria-hidden="true"></div>
       <div class="pixels pixels-bottom" aria-hidden="true"></div>
       <h2 id="join-title"><span>Присоединяйся</span> к нам уже сейчас</h2>
-      <form class="join-form" action="https://formspree.io/f/xjyrrayy" method="post">
+      <form class="join-form ym-hide-content" action="https://formspree.io/f/xjyrrayy" method="post">
         <input type="hidden" name="subject" value="Новая заявка — START">
         <label class="join-field">
           <span class="sr-only">Ваше имя</span>
-          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" inputmode="text" required>
+          <input class="ym-disable-keys" type="text" name="name" placeholder="Ваше имя" autocomplete="name" inputmode="text" required>
         </label>
         <label class="join-field">
           <span class="sr-only">Почта</span>
-          <input type="email" name="email" placeholder="Почта" autocomplete="email" inputmode="email" required>
+          <input class="ym-disable-keys" type="email" name="email" placeholder="Почта" autocomplete="email" inputmode="email" required>
         </label>
         <button class="join-submit" type="submit" aria-live="polite">Отправить</button>
         <p class="join-note">Используем ваши персональные данные только для обратной связи.</p>
@@ -270,22 +271,27 @@
         </div>
       </div>
       <div class="credits">
+        <button class="cookie-settings" type="button" aria-controls="data-notice" hidden>Настройки cookies</button>
         <img src="assets/hse-logo.svg" alt="HSE University" width="646" height="155" loading="lazy">
         <p><span class="credits-group">Б25Д311</span><br>Суровнева Василиса</p>
       </div>
     </footer>
   </main>
-  <aside class="data-notice" aria-label="Уведомление о данных" hidden>
+  <aside class="data-notice" id="data-notice" aria-label="Настройки аналитических cookies" hidden>
     <button class="data-notice-close" type="button" aria-label="Закрыть уведомление">
       <span aria-hidden="true">×</span>
     </button>
     <p>
-      Мы собираем данные пользователя
+      Аналитические cookies
       <button class="data-notice-toggle" type="button" aria-expanded="false" aria-controls="data-notice-details">Зачем?</button>
     </p>
     <p id="data-notice-details" hidden>
-      Мы собираем «данные пользователя» с целью персонализации сервисов и повышения удобства пользования. Если Вы не хотите, чтобы Ваши пользовательские данные обрабатывались, пожалуйста, ограничьте их использование в своем браузере.
+      Яндекс.Метрика собирает статистику посещений и источников перехода после вашего согласия. Изменить выбор можно в настройках cookies внизу страницы.
     </p>
+    <div class="data-notice-actions">
+      <button type="button" data-analytics-consent="accepted">Разрешить аналитику</button>
+      <button type="button" data-analytics-consent="rejected">Отклонить</button>
+    </div>
   </aside>
 </body>
 </html>

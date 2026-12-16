@@ -66,18 +66,3 @@ form.addEventListener('submit', async event => {
 form.addEventListener('input', () => {
   nameInput.setCustomValidity('');
 });
-
-const dataNotice = document.querySelector('.data-notice');
-const noticeToggle = dataNotice.querySelector('.data-notice-toggle');
-const noticeDetails = document.getElementById('data-notice-details');
-
-noticeToggle.addEventListener('click', () => {
-  const expanded = noticeDetails.hidden;
-  noticeDetails.hidden = !expanded;
-  noticeToggle.setAttribute('aria-expanded', String(expanded));
-});
-
-dataNotice.querySelector('.data-notice-close').addEventListener('click', () => {
-  dataNotice.hidden = true;
-});
-dataNotice.hidden = false;
