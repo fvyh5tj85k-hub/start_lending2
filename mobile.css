@@ -5,6 +5,8 @@ html { scroll-snap-type: y mandatory; }
 }
 
 .landing > section,
+.intro-transition,
+.intro-transition > .about,
 .footer-sequence,
 .socials {
   scroll-snap-align: start;

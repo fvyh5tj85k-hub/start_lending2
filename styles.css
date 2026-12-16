@@ -127,10 +127,22 @@ a[href], button { cursor: pointer; }
   --screen-height: calc(100dvh + 1px);
 }
 
-.landing > * {
+.landing > *,
+.intro-transition > * {
   --u: min(calc(100cqw / 1440), 1px);
   --frame-inset: max(0px, calc((100% - 1440 * var(--u)) / 2));
   position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-transition { isolation: isolate; }
+
+  .intro-transition > .hero {
+    position: sticky;
+    top: 0;
+  }
+
+  .intro-transition > .about { z-index: 1; }
 }
 
 .hero {

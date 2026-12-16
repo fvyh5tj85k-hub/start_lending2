@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Start — платформа, созданная для удачных сделок без лишней траты времени.">
   <title>start — начни здесь и сейчас</title>
-  <link rel="stylesheet" href="styles.css?v=23">
-  <link rel="stylesheet" href="mobile.css?v=9" media="(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)">
+  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="mobile.css?v=10" media="(max-width: 600px) and (orientation: portrait), (max-width: 900px) and (pointer: coarse), (max-width: 1024px) and (max-height: 550px) and (orientation: landscape) and (pointer: coarse)">
   <script src="pixels.js?v=2" defer></script>
   <script src="hero.js?v=4" defer></script>
   <script src="assets/phone-screen.js" defer></script>
@@ -18,45 +18,47 @@
 </head>
 <body>
   <main class="landing">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 class="hero-logo"><img src="assets/start-logo.svg" alt="start" width="124" height="46"></h1>
-      <p class="hero-tagline" id="hero-title">Платформа, созданная для удачных<br class="desktop-break"> сделок без лишней траты времени</p>
-      <div class="hero-art">
-        <img class="hero-portrait" src="assets/hero-portrait.png" alt="Портрет молодого человека" width="631" height="733" fetchpriority="high">
-        <div class="hero-orbit-still" aria-hidden="true">
-          <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
-          <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
+    <div class="intro-transition">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 class="hero-logo"><img src="assets/start-logo.svg" alt="start" width="124" height="46"></h1>
+        <p class="hero-tagline" id="hero-title">Платформа, созданная для удачных<br class="desktop-break"> сделок без лишней траты времени</p>
+        <div class="hero-art">
+          <img class="hero-portrait" src="assets/hero-portrait.png" alt="Портрет молодого человека" width="631" height="733" fetchpriority="high">
+          <div class="hero-orbit-still" aria-hidden="true">
+            <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
+            <img src="assets/hero-orbit.svg" alt="" width="230" height="109">
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><div class="hero-ring"></div></div>
+          <div class="hero-pixels-still" aria-hidden="true">
+            <span class="hero-pixel" style="--x: 26.3%; --y: 30%"></span>
+            <span class="hero-pixel" style="--x: 31.4%; --y: 30%"></span>
+            <span class="hero-pixel" style="--x: 26.3%; --y: 34.4%"></span>
+            <span class="hero-pixel" style="--x: 21.2%; --y: 38.8%"></span>
+            <span class="hero-pixel" style="--x: 51.8%; --y: 45.7%"></span>
+            <span class="hero-pixel" style="--x: 56.9%; --y: 50.1%"></span>
+            <span class="hero-pixel" style="--x: 62%; --y: 45.7%"></span>
+            <span class="hero-pixel" style="--x: 61.8%; --y: 54.6%"></span>
+            <span class="hero-pixel" style="--x: 80.4%; --y: 41%"></span>
+            <span class="hero-pixel" style="--x: 21.2%; --y: 59.8%"></span>
+            <span class="hero-pixel" style="--x: 26.3%; --y: 64.2%"></span>
+          </div>
         </div>
-        <div class="hero-orbit" aria-hidden="true"><div class="hero-ring"></div></div>
-        <div class="hero-pixels-still" aria-hidden="true">
-          <span class="hero-pixel" style="--x: 26.3%; --y: 30%"></span>
-          <span class="hero-pixel" style="--x: 31.4%; --y: 30%"></span>
-          <span class="hero-pixel" style="--x: 26.3%; --y: 34.4%"></span>
-          <span class="hero-pixel" style="--x: 21.2%; --y: 38.8%"></span>
-          <span class="hero-pixel" style="--x: 51.8%; --y: 45.7%"></span>
-          <span class="hero-pixel" style="--x: 56.9%; --y: 50.1%"></span>
-          <span class="hero-pixel" style="--x: 62%; --y: 45.7%"></span>
-          <span class="hero-pixel" style="--x: 61.8%; --y: 54.6%"></span>
-          <span class="hero-pixel" style="--x: 80.4%; --y: 41%"></span>
-          <span class="hero-pixel" style="--x: 21.2%; --y: 59.8%"></span>
-          <span class="hero-pixel" style="--x: 26.3%; --y: 64.2%"></span>
-        </div>
-      </div>
-      <div class="hero-pixels" aria-hidden="true"></div>
-      <a class="hero-cta" href="#join">Подписаться</a>
-    </section>
+        <div class="hero-pixels" aria-hidden="true"></div>
+        <a class="hero-cta" href="#join">Подписаться</a>
+      </section>
 
-    <section class="about" aria-labelledby="about-title">
-      <div class="about-phone" role="img" aria-label="Телефон с интерфейсом start и кнопками «Найти стажировку» и «Найти стажёра»">
-        <div class="phone-poster" aria-hidden="true"><img alt="" width="621" height="1249"></div>
-        <canvas aria-hidden="true"></canvas>
-      </div>
-      <div class="about-content">
-        <h2 id="about-title">Что такое start?</h2>
-        <p class="about-copy">start – это платформа, которая поможет совершить удачную сделку, не потратив ни секунды времени на долгий самостоятельный отбор</p>
-        <p class="about-copy about-copy-mobile" hidden>start – это платформа, которая поможет вам совершить удачную сделку, не потратив ни секунды времени на самостоятельный отбор.</p>
-      </div>
-    </section>
+      <section class="about" aria-labelledby="about-title">
+        <div class="about-phone" role="img" aria-label="Телефон с интерфейсом start и кнопками «Найти стажировку» и «Найти стажёра»">
+          <div class="phone-poster" aria-hidden="true"><img alt="" width="621" height="1249"></div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <div class="about-content">
+          <h2 id="about-title">Что такое start?</h2>
+          <p class="about-copy">start – это платформа, которая поможет совершить удачную сделку, не потратив ни секунды времени на долгий самостоятельный отбор</p>
+          <p class="about-copy about-copy-mobile" hidden>start – это платформа, которая поможет вам совершить удачную сделку, не потратив ни секунды времени на самостоятельный отбор.</p>
+        </div>
+      </section>
+    </div>
 
     <section class="benefits" aria-label="Преимущества платформы">
       <div class="tabs">
