@@ -1,6 +1,7 @@
 (() => {
   const mobile = window.matchMedia(mobileExperienceQuery);
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
   const banner = document.querySelector('.footer-banner-motion');
   let bannerVisible = false;
   let libraries;
@@ -36,6 +37,8 @@
     let animationContext;
     let pinned;
     let disposed = false;
+    let viewportWidth;
+    let viewportHeight;
 
     function measure() {
       if (disposed) return;
@@ -46,7 +49,7 @@
       }
       prepare?.();
 
-      const fits = stage.offsetHeight <= window.innerHeight + 1;
+      const fits = stage.offsetHeight <= viewportHeight;
       if (pinned !== fits) {
         animationContext?.revert();
         pinned = fits;
@@ -64,7 +67,7 @@
                 refreshPriority,
                 pin: true,
                 start: 'top top',
-                end: () => `+=${Math.max(1500, window.innerHeight * 2.2)}`,
+                end: () => `+=${Math.max(1500, viewportHeight * 2.2)}`,
                 scrub: .14,
               },
             });
@@ -75,14 +78,14 @@
             stage.style.setProperty('--mobile-tail-height', `${tail}px`);
             stage.classList.add('mobile-sequence-rows');
             panels.forEach((panel, index) => {
-              const rowFits = panel.offsetHeight <= window.innerHeight;
+              const rowFits = panel.offsetHeight < viewportHeight;
               playPanel(gsap.timeline({
                 scrollTrigger: {
                   id: `${id}-${index + 1}`,
                   trigger: panel,
                   refreshPriority: refreshPriority - index / 10,
                   start: 'top top',
-                  end: rowFits ? () => `+=${Math.max(360, window.innerHeight * .65)}` : 'bottom bottom',
+                  end: rowFits ? () => `+=${Math.max(360, viewportHeight * .65)}` : 'bottom bottom',
                   pin: rowFits,
                   pinSpacing: rowFits,
                   scrub: true,
@@ -96,12 +99,21 @@
       ScrollTrigger.refresh();
     }
 
-    measure();
-    window.addEventListener('resize', measure);
-    document.fonts.ready.then(measure);
+    function onResize() {
+      const width = document.documentElement.clientWidth;
+      const height = hero.offsetHeight;
+      if (width === viewportWidth && height === viewportHeight) return;
+      viewportWidth = width;
+      viewportHeight = height;
+      measure();
+    }
+
+    onResize();
+    window.addEventListener('resize', onResize);
+    if (document.fonts.status === 'loading') document.fonts.ready.then(measure);
     return () => {
       disposed = true;
-      window.removeEventListener('resize', measure);
+      window.removeEventListener('resize', onResize);
       animationContext?.revert();
       stage.classList.remove('mobile-sequence-rows');
       stage.style.removeProperty('--mobile-tail-height');
@@ -158,6 +170,7 @@
   function enableScrollEffects() {
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const media = gsap.matchMedia();
     const animatedMobile = mobileExperienceQuery.split(',').map(query =>
       `${query.trim()} and (prefers-reduced-motion: no-preference)`).join(', ');

@@ -325,9 +325,11 @@
 
   function resize() {
     if (!draw || !phone.clientWidth || !phone.clientHeight) return;
-    const density = Math.min(window.devicePixelRatio || 1, touchMode() ? 1.5 : 2);
-    canvas.width = Math.round(phone.clientWidth * density);
-    canvas.height = Math.round(phone.clientHeight * density);
+    const density = Math.min(window.devicePixelRatio || 1, touchMode() ? 1.25 : 2);
+    const width = Math.round(phone.clientWidth * density);
+    const height = Math.round(phone.clientHeight * density);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     if (canRender()) draw(pitch, yaw);
   }
 

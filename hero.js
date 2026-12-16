@@ -14,7 +14,7 @@ let visibilityEntry;
 function buildRing() {
   const radius = 250;
   const repeats = 7;
-  const columns = 15;
+  const columns = compactHero.matches ? 9 : 15;
   const totalColumns = repeats * columns;
   const columnWidth = 2 * Math.PI * radius / totalColumns;
   const slices = document.createDocumentFragment();
@@ -35,7 +35,7 @@ function buildRing() {
   ring.style.setProperty('--word-width', columnWidth * columns);
   ring.style.setProperty('--word-height', columnWidth * columns * 109 / 230);
   ring.style.setProperty('--slice-width', columnWidth + 0.8);
-  ring.append(slices);
+  ring.replaceChildren(slices);
 }
 
 function updateMotion() {
@@ -56,6 +56,9 @@ const visibility = new IntersectionObserver(([entry]) => {
 }, { threshold: [0, .5] });
 visibility.observe(hero);
 
-compactHero.addEventListener('change', updateMotion);
+compactHero.addEventListener('change', () => {
+  buildRing();
+  updateMotion();
+});
 reducedMotion.addEventListener('change', updateMotion);
 document.addEventListener('visibilitychange', updateMotion);
