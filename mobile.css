@@ -111,11 +111,12 @@
 }
 
 .benefits .tab-list .tab {
+  display: flow-root;
   width: 100%;
   height: auto;
   aspect-ratio: auto;
   overflow: visible;
-  background: none;
+  background: var(--art) center top / 100% calc(var(--panel-height) * var(--m)) no-repeat;
 }
 
 .benefits .tab-folder, .benefits .tab-spine { display: none; }
@@ -127,6 +128,8 @@
   --panel-height: 230;
   --label-start: 10;
   --label-width: 290;
+  --open-top: 24;
+  --knob-left: 207;
 }
 
 .tab-match {
@@ -136,6 +139,8 @@
   --panel-height: 237;
   --label-start: 152;
   --label-width: 237;
+  --open-top: 23;
+  --knob-left: 267;
 }
 
 .tab-time {
@@ -145,23 +150,36 @@
   --panel-height: 301;
   --label-start: 8;
   --label-width: 281;
+  --open-top: 65;
+  --knob-left: 244;
 }
 
 .mobile-tab-preview {
   position: relative;
   display: block;
   width: 100%;
-  height: calc(var(--panel-height) * var(--m));
-  border: 0;
-  padding: 0;
+  margin-top: calc(var(--rail-top) * var(--m));
+  height: calc(var(--rail-height) * var(--m));
   color: var(--black);
-  background: var(--art) center / 100% 100% no-repeat;
+  background: var(--yellow);
   text-align: center;
+}
+
+.mobile-tab-preview::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--knob-left) * var(--m));
+  bottom: calc(100% - 1px);
+  width: calc(107 * var(--m));
+  height: calc(19 * var(--m));
+  border-radius: calc(26 * var(--m)) calc(26 * var(--m)) 0 0;
+  background: var(--yellow);
 }
 
 .mobile-tab-title {
   position: absolute;
-  top: calc((var(--rail-top) + 10) * var(--m));
+  top: 50%;
+  transform: translateY(-50%);
   inset-inline-start: calc(var(--label-start) * var(--m));
   width: calc(var(--label-width) * var(--m));
   height: calc((var(--rail-height) - 20) * var(--m));
@@ -178,18 +196,31 @@
   content: "";
   position: absolute;
   left: calc(308 * var(--m));
-  top: calc(148 * var(--m));
+  top: 50%;
+  transform: translateY(-50%);
   width: calc(35 * var(--m));
   aspect-ratio: 1;
   background: url("assets/icon-time.svg") center / contain no-repeat;
   filter: brightness(0);
 }
 
+.tab-opportunities .mobile-tab-preview::after {
+  content: "";
+  position: absolute;
+  left: calc(330 * var(--m));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(38 * var(--m));
+  aspect-ratio: 56 / 55;
+  background: url("assets/mobile-folder-globe.svg") center / contain no-repeat;
+}
+
 .tab-match .mobile-tab-preview::after {
   content: "☆☆☆";
   position: absolute;
   left: calc(35 * var(--m));
-  top: calc(187 * var(--m));
+  top: 50%;
+  transform: translateY(-50%);
   font-size: calc(30 * var(--m));
   line-height: 1;
   letter-spacing: .06em;
@@ -211,6 +242,46 @@
 
 .tab-copy h2 { font-size: 18px; }
 .tab-copy p { margin-top: .6em; }
+
+.archive-motion .tab-list .tab {
+  --mobile-open: 0;
+  --rail-y: calc((1 - var(--mobile-open, 0)) * var(--rail-top) * var(--m) +
+    var(--mobile-open, 0) * var(--mobile-open-top, 0px));
+  min-height: var(--mobile-lane-height, calc(var(--panel-height) * var(--m)));
+  overflow: clip;
+}
+
+.archive-motion .mobile-tab-preview,
+.archive-motion .tab-copy {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.archive-motion .mobile-tab-preview {
+  top: var(--rail-y);
+  margin: 0;
+}
+
+.archive-motion .tab-copy {
+  top: calc(var(--rail-y) + var(--rail-height) * var(--m) - 1px);
+  margin: 0;
+  padding: 6px calc(10 * var(--m)) calc(12 * var(--m));
+  clip-path: inset(0 0 calc((1 - var(--mobile-open, 0)) * 100%) 0);
+  font-size: clamp(11px, calc(11 * var(--m)), 14px);
+  font-weight: 400;
+  line-height: 1.24;
+}
+
+.archive-motion .tab-copy h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.archive-motion .tab-copy p:first-of-type { margin-top: 0; }
+.archive-motion .tab-copy p + p { margin-top: .6em; }
 
 .folders-caption {
   padding: calc(36 * var(--m)) 12px 0;

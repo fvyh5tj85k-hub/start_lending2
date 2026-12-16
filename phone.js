@@ -312,6 +312,7 @@
   let scrollRoll = 0;
   let scrollPosition = window.scrollY;
   let scrollTime = performance.now();
+  let tapAge = Infinity;
 
   const touchMode = () => primaryTouch.matches || touchUsed;
   const canRender = () => draw && visible && !document.hidden;
@@ -340,9 +341,11 @@
       }
       scrollPitch *= Math.exp(-dt / 200);
       scrollRoll *= Math.exp(-dt / 260);
-      pitch += (Math.sin(phase * .82) * .095 + scrollPitch - pitch) * smoothing;
-      yaw += (clamp(Math.sin(phase) * .22 + touchYaw, maxYaw) - yaw) * smoothing;
-      draw(pitch, yaw, restRoll + Math.cos(phase * .65) * .045 + scrollRoll);
+      tapAge += dt;
+      const rock = tapAge < 1800 ? Math.sin(tapAge / 105) * Math.exp(-tapAge / 440) : 0;
+      pitch += (Math.sin(phase * .82) * .095 + scrollPitch + rock * .09 - pitch) * smoothing;
+      yaw += (clamp(Math.sin(phase) * .22 + touchYaw + rock * .18, maxYaw) - yaw) * smoothing;
+      draw(pitch, yaw, restRoll + Math.cos(phase * .65) * .045 + scrollRoll + rock * .04);
       frame = requestAnimationFrame(tick);
       return;
     }
@@ -422,6 +425,11 @@
 
   function finishGesture(event) {
     if (gesture?.id !== event.pointerId) return;
+    if (event.type === 'pointerup' && !gesture.horizontal &&
+        event.timeStamp - gesture.time < 330 &&
+        Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < 9) {
+      tapAge = 0;
+    }
     if (event.type === 'pointercancel' || event.timeStamp - gesture.time > 90) momentum = 0;
     gesture = undefined;
   }
@@ -496,6 +504,7 @@
       stop();
       gesture = undefined;
       momentum = 0;
+      tapAge = Infinity;
       if (!touchMode()) {
         pitch = yaw = 0;
         targetPitch = targetYaw = 0;
