@@ -51,6 +51,7 @@ form.addEventListener('submit', async event => {
 
     if (nameInput.value.trim() === name && emailInput.value.trim() === email) form.reset();
     submit.textContent = 'Заявка отправлена';
+    form.dispatchEvent(new Event('start:form-submitted'));
     labelTimer = setTimeout(() => {
       labelTimer = undefined;
       resetSubmitLabel();
