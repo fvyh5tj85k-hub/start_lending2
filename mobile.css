@@ -2,6 +2,15 @@
   --mobile-unit: min(calc(100cqw / 400), 1.25px);
 }
 
+.intro-transition { isolation: auto; }
+
+.intro-transition > .hero {
+  position: relative;
+  top: auto;
+}
+
+.intro-transition > .about { z-index: auto; }
+
 .hero {
   --m: min(var(--mobile-unit), max(.53px, calc(var(--screen-height) / 852)));
   --cta-height: max(44px, calc(57 * var(--m)));

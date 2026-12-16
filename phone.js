@@ -12,6 +12,7 @@
   const maxYaw = 65 * radians;
   const entryDuration = 1100;
   const entryThreshold = .15;
+  const touchRenderThreshold = .6;
 
   screenImage.src = startPhoneScreen;
 
@@ -518,7 +519,7 @@
   nearby.observe(phone);
 
   const visibility = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.isIntersecting && (!touchMode() || entry.intersectionRatio >= touchRenderThreshold);
     entryVisible = visible && entry.intersectionRatio >= entryThreshold;
     if (!visible) {
       stop();
@@ -540,7 +541,7 @@
       wake();
     }
     startEntryTurn();
-  }, { threshold: [0, entryThreshold] });
+  }, { threshold: [0, entryThreshold, touchRenderThreshold] });
   visibility.observe(phone);
 
   document.addEventListener('visibilitychange', () => {

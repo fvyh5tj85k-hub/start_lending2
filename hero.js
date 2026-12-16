@@ -9,7 +9,7 @@ const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
   });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let inView = false;
+let visibilityEntry;
 
 function buildRing() {
   const radius = 250;
@@ -40,6 +40,8 @@ function buildRing() {
 
 function updateMotion() {
   const enabled = !reducedMotion.matches;
+  const inView = Boolean(visibilityEntry?.isIntersecting) &&
+    (!compactHero.matches || visibilityEntry.intersectionRatio >= .5);
   const shouldRun = enabled && inView && !document.hidden;
   hero.classList.toggle('has-motion', enabled);
   hero.classList.toggle('is-animating', shouldRun);
@@ -49,10 +51,11 @@ function updateMotion() {
 buildRing();
 
 const visibility = new IntersectionObserver(([entry]) => {
-  inView = entry.isIntersecting;
+  visibilityEntry = entry;
   updateMotion();
-});
+}, { threshold: [0, .5] });
 visibility.observe(hero);
 
+compactHero.addEventListener('change', updateMotion);
 reducedMotion.addEventListener('change', updateMotion);
 document.addEventListener('visibilitychange', updateMotion);
