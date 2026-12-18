@@ -1125,16 +1125,19 @@ a[href], button { cursor: pointer; }
 
 .cookie-settings {
   position: absolute;
-  inset: 0 0 auto auto;
-  min-height: 26px;
+  inset: auto auto env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  min-height: 24px;
   margin-inline: 12px;
   padding: 2px 6px;
   border: 0;
   background: transparent;
   color: inherit;
-  font-size: 13px;
+  font-size: 12px;
+  opacity: .75;
   text-decoration: underline;
 }
+
+.cookie-settings:is(:hover, :focus-visible) { opacity: 1; }
 
 .credits img { width: calc(646 * var(--u)); }
 

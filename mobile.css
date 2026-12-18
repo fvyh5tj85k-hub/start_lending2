@@ -572,7 +572,7 @@
 .credits {
   min-height: var(--footer-brand-height);
   justify-content: center;
-  padding-bottom: calc(16 * var(--m));
+  padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
 }
 
 .credits img { width: calc(262 * var(--m)); }
