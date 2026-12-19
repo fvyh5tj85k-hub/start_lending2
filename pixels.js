@@ -6,6 +6,7 @@ function createPixelField(layer, pixelClass, protectedElements) {
   let nextPixel;
 
   function addPixel() {
+    if (compactPixelLayout.matches && active.size >= 7) return;
     const bounds = layer.getBoundingClientRect();
     const blocked = [...protectedElements, ...active.keys()]
       .map(element => element.getBoundingClientRect())
@@ -52,7 +53,8 @@ function createPixelField(layer, pixelClass, protectedElements) {
   }
 
   function seedPixels() {
-    for (let index = 0; index < 6; index++) addPixel();
+    const count = compactPixelLayout.matches ? 4 : 6;
+    for (let index = 0; index < count; index++) addPixel();
   }
 
   function schedulePixel() {
@@ -94,7 +96,7 @@ function createPixelField(layer, pixelClass, protectedElements) {
   let inView = false;
 
   function update() {
-    const enabled = !preference.matches && !compactPixelLayout.matches;
+    const enabled = !preference.matches;
     join.classList.toggle('has-pixel-motion', enabled);
     field.setRunning(enabled && inView && !document.hidden);
   }
@@ -104,7 +106,6 @@ function createPixelField(layer, pixelClass, protectedElements) {
     update();
   });
   visibility.observe(join);
-  compactPixelLayout.addEventListener('change', update);
   preference.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
 })();

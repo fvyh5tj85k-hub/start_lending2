@@ -1,11 +1,13 @@
 const hero = document.querySelector('.hero');
+const about = document.querySelector('.about');
 const ring = hero.querySelector('.hero-ring');
 const pixelLayer = hero.querySelector('.hero-pixels');
 const heroPixels = createPixelField(pixelLayer, 'hero-pixel',
   hero.querySelectorAll('.hero-logo, .hero-tagline, .hero-cta'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let visibilityEntry;
+let heroVisible = false;
+let covered = false;
 
 function buildRing() {
   const radius = 250;
@@ -36,21 +38,24 @@ function buildRing() {
 
 function updateMotion() {
   const enabled = !reducedMotion.matches;
-  const inView = Boolean(visibilityEntry?.isIntersecting) &&
-    (!compactPixelLayout.matches || visibilityEntry.intersectionRatio >= .5);
-  const shouldRun = enabled && inView && !document.hidden;
+  const shouldRun = enabled && heroVisible && !document.hidden &&
+    (!compactPixelLayout.matches || !covered);
   hero.classList.toggle('has-motion', enabled);
   hero.classList.toggle('is-animating', shouldRun);
-  heroPixels.setRunning(shouldRun && !compactPixelLayout.matches);
+  heroPixels.setRunning(shouldRun);
 }
 
 buildRing();
 
-const visibility = new IntersectionObserver(([entry]) => {
-  visibilityEntry = entry;
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.target === hero) heroVisible = entry.isIntersecting;
+    else covered = entry.intersectionRatio >= .5;
+  }
   updateMotion();
 }, { threshold: [0, .5] });
 visibility.observe(hero);
+visibility.observe(about);
 
 compactPixelLayout.addEventListener('change', () => {
   buildRing();
